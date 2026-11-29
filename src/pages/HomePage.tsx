@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, MoveUpRight } from 'lucide-react'
 import Header from '../components/Header'
 import Brand from '../components/Brand'
@@ -29,11 +30,11 @@ function mergeProjects(rows: Record<string, unknown>[]): Project[] {
   })
 }
 
-function Eyebrow({ children, number }: { children: React.ReactNode; number?: string }) {
+function Eyebrow({ children, number }: { children: ReactNode; number?: string }) {
   return <div className="v2-eyebrow"><span className="v2-eyebrow-mark" />{number && <span className="v2-eyebrow-number">{number}</span>}<span>{children}</span></div>
 }
 
-function SectionHead({ number, label, title, copy }: { number: string; label: string; title: React.ReactNode; copy?: string }) {
+function SectionHead({ number, label, title, copy }: { number: string; label: string; title: ReactNode; copy?: string }) {
   return <div className="v2-section-head"><div><Eyebrow number={number}>{label}</Eyebrow><h2>{title}</h2></div>{copy && <p>{copy}</p>}</div>
 }
 
