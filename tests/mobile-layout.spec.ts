@@ -5,13 +5,17 @@ for (const width of [390, 360, 320, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     await expect(page.locator("main")).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth,
-    }));
-    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-    expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+    const dimensions = await page.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll("body *")]
+        .map(el => ({ tag: el.tagName.toLowerCase(), className: typeof el.className === "string" ? el.className : "", id: el.id, left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right), width: Math.round(el.getBoundingClientRect().width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }))
+        .filter(el => el.right > viewport + 1 || el.left < -1 || el.scrollWidth > el.clientWidth + 1)
+        .sort((a, b) => b.right - a.right)
+        .slice(0, 12);
+      return { viewport, document: document.documentElement.scrollWidth, body: document.body.scrollWidth, offenders };
+    });
+    expect(dimensions.document, JSON.stringify(dimensions.offenders)).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body, JSON.stringify(dimensions.offenders)).toBeLessThanOrEqual(dimensions.viewport);
   });
 }
 
