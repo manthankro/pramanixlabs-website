@@ -43,7 +43,11 @@ const org = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={geist.variable + " " + mono.variable + " " + serif.variable}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={geist.variable + " " + mono.variable + " " + serif.variable}
+    >
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SmoothScroll>
