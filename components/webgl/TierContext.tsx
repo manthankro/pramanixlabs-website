@@ -1,0 +1,1 @@
+"use client";import{createContext,useContext}from"react";import type{Tier}from"./useGPUTier";export const TierContext=createContext<Tier>("none");export function useGPUTier(){return useContext(TierContext)}
