@@ -1,0 +1,1 @@
+"use client";import dynamic from"next/dynamic";const Scene=dynamic(()=>import("./SceneCanvas").then(m=>m.SceneCanvas),{ssr:false,loading:()=>null});export function WebGLStage(){return <Scene/>}

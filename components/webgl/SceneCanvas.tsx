@@ -1,0 +1,1 @@
+"use client";import{Canvas}from"@react-three/fiber";import{View}from"@react-three/drei";export function SceneCanvas(){return <Canvas className="global-webgl-canvas" dpr={[1,1.5]} camera={{position:[0,0,5],fov:40}} gl={{alpha:true,antialias:false,powerPreference:"low-power"}}><View.Port/></Canvas>}
