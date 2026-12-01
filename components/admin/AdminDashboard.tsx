@@ -34,6 +34,8 @@ function AdminBrand(){return <Link href="/" className="brand-lockup"><Logo class
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 
+function createUploadPath(projectId:string,extension:string){return `${projectId}/${Date.now()}-${crypto.randomUUID()}.${extension}`}
+
 function formatDate(value: string) {
   return new Date(value).toLocaleString(undefined, {
     dateStyle: 'medium',
@@ -117,10 +119,6 @@ export function AdminDashboard() {
     setInboxState('idle')
   }, [])
 
-  useEffect(() => {
-    if (tab === 'inquiries' && phase === 'ready') void loadInquiries()
-  }, [tab, phase, loadInquiries])
-
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase) return
@@ -153,7 +151,7 @@ export function AdminDashboard() {
         return
       }
       const extension = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
-      const path = `${project.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`
+      const path = createUploadPath(project.id,extension)
       const { error: uploadError } = await supabase.storage
         .from(PORTFOLIO_BUCKET)
         .upload(path, file, { contentType: file.type, upsert: false })
@@ -319,7 +317,7 @@ export function AdminDashboard() {
             role="tab"
             aria-selected={tab === 'inquiries'}
             className={tab === 'inquiries' ? 'is-active' : ''}
-            onClick={() => setTab('inquiries')}
+            onClick={() => {setTab('inquiries');void loadInquiries()}}
           >
             <Inbox aria-hidden="true" size={15} />
             Inquiries
