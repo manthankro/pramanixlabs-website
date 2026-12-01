@@ -1,18 +1,18 @@
 # Playbook implementation status
 
 Checked: 2026-12-01  
-Branch: playbook/phase-1-foundation  
-Production: main — Vercel reports Ready  
-Preview: playbook/phase-1-foundation — Vercel preview page reports Deployment has failed  
-CI: GitHub Actions quality run #94 for commit db4ef3386b966460ad0f29a405d0775a7c92828e completed successfully: lint, typecheck, Next build and Playwright test steps all passed.
+Branch: playbook/phase-2-ui-kit  
+Production: main remains untouched.  
+Phase 1 preview: latest deployment for commit 99a5b71 is READY; GitHub quality workflow run 46691800052 passed. Owner device review is still pending.  
+Phase 2: implementation underway on an isolated branch; see docs/PHASE-2-PLAN.md.
 
 A component existing in the branch is not a completed phase: every PDF DONE WHEN gate must pass, including preview/device review where specified.
 
 | Phase | PDF deliverable | Current evidence | Gate |
 |---|---|---|---|
 | 0 Audit | screenshots at 1440/390, Lighthouse desktop/mobile, axe, copy inventory, audit report | docs/AUDIT.md and docs/old-copy.md exist; source and live DOM reviewed; screenshot archive and Lighthouse reports absent; axe only currently runs on homepage in branch CI | Open |
-| 1 Foundation | Next App Router, strict TS, pnpm, Tailwind v4, fonts/tokens, layout/nav/footer, smooth scroll, metadata/SEO, all routes, Playwright + axe + CI green | Next App Router, route files, fonts/tokens, nav/footer, metadata, sitemap/robots/OG, Playwright and CI exist. Main CI run #94 passes. Vercel branch preview currently reports deployment failed. No pnpm-lock.yaml exists on branch. Browser-only review not approved | Blocked — Vercel preview |
-| 2 UI kit | all Chapter 06 components and /styleguide noindex; all states; axe + keyboard | Button, Badge, Card, Kicker, Marquee, SectionHeading, ServiceCarousel and motion primitives exist. /styleguide route and full Input/Select/Chips/SplitReveal state gallery not verified/present in route inventory | Partial; not started as a gated phase |
+| 1 Foundation | Next App Router, strict TS, pnpm, Tailwind v4, fonts/tokens, layout/nav/footer, smooth scroll, metadata/SEO, all routes, Playwright + axe + CI green | Latest phase-1 commit has a READY Vercel preview and passing npm-based CI. Device review remains pending. The branch uses npm/package-lock rather than the PDF's pnpm/pnpm-lock requirement; this deviation must be reconciled or explicitly accepted. | Preview ready; owner review and package-manager compliance open |
+| 2 UI kit | all Chapter 06 components and /styleguide noindex; all states; axe + keyboard | Added reusable Input/Select fields, interactive Chip, SplitReveal, responsive noindex /styleguide gallery, component refinements and Playwright/axe coverage. CI and Vercel preview validation pending. | In progress |
 | 3 Static homepage | all 9 server-rendered sections, static media, no-WebGL/JS-off quality, mobile polished, Lighthouse mobile ≥95 | Homepage sections are server-composed; real content and static artwork exist. No-JS verification and mobile Lighthouse ≥95 report absent. Work imagery is stylised UI artwork rather than verified case-study evidence | Partial |
 | 4 WebGL infrastructure | one persistent Canvas, View.Port, dynamic idle load, GPU tiering, performance degradation, offscreen pause, debug overlay | Shared Canvas, View.Port, dynamic load, GPU tier and debug overlay code exist. Tier switching, empty View test, resource cleanup/context loss and real device behavior not demonstrated | Partial |
 | 5 Hero liquid reveal | ping-pong FBO trail, decay, velocity brush, noise/refraction, touch idle path, static low-tier fallback, 60fps and mobile validation | Hero component and shader exist, but inspected shader is a simple mouse-distance ripple/grid shader; no ping-pong FBO trail, velocity brush or noise/refraction pipeline. No paired supplied image assets verified | Not complete |
@@ -23,6 +23,12 @@ A component existing in the branch is not a completed phase: every PDF DONE WHEN
 | 10 Inner pages | product detail template, MDX case studies, agents/services/about/404, transitions, per-route axe/metadata/OG/sitemap | Route stubs/pages exist for products, agents, services, work, about, contact, legal. Product/work detail pages are generic project summaries, not full playbook templates. MDX, View Transitions, per-route axe and unique OG images not verified | Partial |
 | 11 QA/hardening | cross-browser/device matrix, JS-off, slow 3G, context loss, 10-min memory, 200% zoom, keyboard, VoiceOver, docs/BUGS.md zero high/medium issues | Playwright config currently runs Chromium desktop. Tests cover homepage, contact navigation, mobile menu and homepage axe. No docs/BUGS.md or broad device/browser matrix evidence | Not complete |
 | 12 Performance/launch | asset optimization, bundle analysis, Lighthouse CI, analytics/Speed Insights, security headers, custom domain/redirects, launch report | Vercel config targets Next.js; no LHCI script/config or final docs/LAUNCH.md evidence; Vercel dashboard says Analytics and Speed Insights not enabled. Production custom domain and security settings need verification | Not complete |
+
+## Phase 2 validation and remaining work
+
+1. Run the full GitHub quality workflow on `playbook/phase-2-ui-kit`; fix lint, type, build, Playwright and axe failures before opening the preview for review.
+2. Confirm the `/styleguide` Vercel preview at desktop and mobile sizes, including reduced-motion and keyboard use. Owner review is still required to close Phase 2.
+3. Resolve the Phase 1 package-manager deviation: the PDF asks for pnpm, while the working branch currently uses npm because of the earlier Vercel registry compatibility failure. Do not claim exact Phase 1 spec compliance until this is addressed.
 
 ## Immediate blocker and next actions
 
