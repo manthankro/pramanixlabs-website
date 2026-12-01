@@ -36,6 +36,12 @@ The user's supplied URL is the same production URL recorded above. Use it as the
 15. The existing proof section correctly avoids fabricated numbers. Keep proof as principles or explicit TODOs until verified project, uptime or automation figures are supplied.
 16. The existing contact form is connected to Supabase when configured and falls back to an email draft otherwise. Preserve that behaviour and privacy boundaries during any migration; do not replace it with a fake success state.
 
+### Follow-up source inspection (2026-12-01)
+17. The current data file lists Restovra, KavachScan, Pramanix AI, SECOND LIFE ID, and Pramanix Shelf / Reading Room. Sentinel, Trace and Blackbox are not present in the inspected portfolio data. This is a product-roadmap clarification, not permission to rename existing products or invent three new ones.
+18. `vercel.json` currently sets `script-src 'self'`, while `docs/SECURITY.md` and `docs/DEPLOYMENT.md` describe loading Three.js from cdnjs and Tailwind from cdn.tailwindcss.com. If those CDN resources are still requested by the production experience, this CSP will block them. Verify actual production requests and console violations before editing the policy; do not broaden CSP blindly.
+19. `src/components/InquiryForm.tsx` contains a `#privacy` link. The inspected homepage component does not define a matching privacy section. Verify whether a separate route or embedded privacy content handles this before changing the link.
+20. The current form's fallback is a prefilled `mailto:` draft and explicitly tells the visitor to press Send in their email app. Preserve this accurate disclosure if the Supabase integration is migrated.
+
 ## Required implementation sequence
 
 Follow the PDF's Phase 0–12 sequence, one focused phase/PR at a time:
@@ -56,3 +62,5 @@ Follow the PDF's Phase 0–12 sequence, one focused phase/PR at a time:
 ## Gate before Phase 1
 
 The PDF says to review each Vercel preview on laptop and phone and approve before moving to the next phase. Keep the production branch untouched; each phase should be a focused previewable PR. The current repository's Vite/Supabase admin and inquiry integration need a migration plan before the framework foundation is replaced.
+
+**Phase 0 remains open.** Do not report it complete until the 1440px/390px screenshots, Lighthouse reports and axe results are attached. The production URL was inaccessible from this session's web reader, and no local Playwright/Lighthouse/axe execution has been performed.
