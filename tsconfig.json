@@ -24,7 +24,8 @@
       "@/*": [
         "./*"
       ]
-    }
+    },
+    "skipLibCheck": true
   },
   "include": [
     "next-env.d.ts",
@@ -36,6 +37,7 @@
     "node_modules",
     "src",
     "vite.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "supabase/functions"
   ]
 }
