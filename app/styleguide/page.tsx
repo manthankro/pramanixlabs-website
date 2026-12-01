@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "../styleguide.module.css";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -32,7 +33,7 @@ const swatches = [
 
 export default function StyleguidePage() {
   return (
-    <main id="main-content" className="kit-page">
+    <main id="main-content" className={styles.page}>
       <div className="shell">
         <header className="kit-hero">
           <Kicker>INTERNAL REFERENCE / 02</Kicker>
