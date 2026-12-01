@@ -173,3 +173,4 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:no-preference){.manifesto-word{will-change:opacity}}
 
 .webgl-debug{position:fixed;z-index:200;right:12px;bottom:12px;padding:8px 10px;background:#06070Aee;border:1px solid var(--line-strong);color:var(--accent);font:9px var(--font-geist-mono),monospace;letter-spacing:.08em;pointer-events:none}.global-webgl-canvas{contain:strict}html[data-webgl-tier="none"] .global-webgl-canvas{display:none}@media(prefers-reduced-motion:reduce){.global-webgl-canvas{display:none!important}}
+.mobile-menu{display:none}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary::marker{content:""}.mobile-menu-backdrop{display:none}.mobile-menu[open] .mobile-menu-backdrop{display:block}@media(max-width:900px){.mobile-menu{display:block}.mobile-menu summary{display:grid;place-items:center}.mobile-menu[open] .mobile-menu-backdrop{display:block}}
