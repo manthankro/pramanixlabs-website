@@ -10,10 +10,10 @@ test("styleguide exposes the UI kit and stays out of search indexing", async ({ 
 
 test("styleguide controls have accessible states", async ({ page }) => {
   await page.goto("/styleguide");
-  const chip = page.getByRole("button", { name: /AI systems/ });
-  await expect(chip).toHaveAttribute("aria-pressed", "false");
-  await chip.click();
-  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  const chip = page.getByRole("checkbox", { name: "AI systems" });
+  await expect(chip).not.toBeChecked();
+  await chip.check();
+  await expect(chip).toBeChecked();
   await expect(page.getByLabel("Your name")).toBeVisible();
   await expect(page.getByLabel("Project type")).toBeVisible();
 });
