@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 type Props = {
   children: React.ReactNode;
   defaultSelected?: boolean;
@@ -10,22 +8,16 @@ type Props = {
 };
 
 export function Chip({ children, defaultSelected = false, onChange, disabled = false }: Props) {
-  const [selected, setSelected] = useState(defaultSelected);
-  function toggle() {
-    const next = !selected;
-    setSelected(next);
-    onChange?.(next);
-  }
   return (
-    <button
-      type="button"
-      className="kit-chip"
-      aria-pressed={selected}
-      disabled={disabled}
-      onClick={toggle}
-    >
-      <span aria-hidden="true">{selected ? "✓" : "+"}</span>
-      {children}
-    </button>
+    <label className="kit-chip">
+      <input
+        type="checkbox"
+        defaultChecked={defaultSelected}
+        disabled={disabled}
+        onChange={(event) => onChange?.(event.currentTarget.checked)}
+      />
+      <span className="kit-chip-indicator" aria-hidden="true">+</span>
+      <span>{children}</span>
+    </label>
   );
 }
