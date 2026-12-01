@@ -26,9 +26,9 @@ A component existing in the branch is not a completed phase: every PDF DONE WHEN
 
 ## Immediate blocker and next actions
 
-1. Resolve the failing Vercel preview for playbook/phase-1-foundation. GitHub Actions CI passing does not override the failed Vercel deployment.
-2. The exact Vercel build log was not available through the connected browser read surface. Capture the failing deployment's Build Logs, first error and stack/context before changing build configuration. Do not guess at a fix.
-3. Add and commit the intended pnpm lockfile after a real pnpm install; current branch has packageManager: pnpm@10.4.1 but no pnpm-lock.yaml. CI currently uses pnpm install --no-frozen-lockfile, which can conceal lockfile drift.
+1. The supplied Vercel log shows installation fails before compilation: pnpm 10.4.1 cannot fetch npm registry metadata and throws ERR_INVALID_THIS (Value of \"this\" must be of type URLSearchParams). This is consistent with a Node/pnpm runtime compatibility issue; the log does not prove the exact runtime version.
+2. Added an explicit Node 22.x engine constraint to package.json to avoid Vercel selecting a newer incompatible runtime. This is a targeted compatibility fix, not yet verified until a fresh preview build completes.
+3. The branch still has no pnpm-lock.yaml. Generate and commit it after a real pnpm install; keep CI/install reproducible and avoid claiming dependency integrity until frozen-lockfile install passes.
 4. Once the preview is Ready, verify all routes and interactions at 1440px, 768px and 390px; capture screenshots; run the required Lighthouse and axe gates; have the owner review the preview on laptop and phone.
 5. Only after Phase 1 passes its gate, begin Phase 2 as a focused phase PR. Continue in PDF order and do not skip acceptance gates.
 
