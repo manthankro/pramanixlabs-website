@@ -283,7 +283,7 @@ export function AdminDashboard() {
           <Link href="/" className="text-link">
             View site
             <ArrowUpRight aria-hidden="true" size={14} />
-          </a>
+          </Link>
           <button type="button" className="ghost-button" onClick={() => void supabase?.auth.signOut()}>
             <LogOut aria-hidden="true" size={14} />
             Sign out
