@@ -82,11 +82,8 @@ function SceneStats({ onUpdate }: { onUpdate: (stats: Stats) => void }) {
   return null;
 }
 
-export function SceneCanvas() {
+export function SceneCanvas({ debug = false }: { debug?: boolean }) {
   const [tier, setTier] = useState<Tier>(() => detectTier());
-  const [debug] = useState(
-    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("debug") === "1",
-  );
   const [stats, setStats] = useState<Stats>({ fps: 0, calls: 0 });
   const updateStats = useCallback((next: Stats) => setStats(next), []);
 
