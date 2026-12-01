@@ -3,6 +3,5 @@
   "framework": "nextjs",
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm build",
-  "devCommand": "pnpm dev",
-  "outputDirectory": null
+  "devCommand": "pnpm dev"
 }
