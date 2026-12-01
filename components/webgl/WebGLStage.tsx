@@ -19,7 +19,13 @@ export function WebGLStage() {
 
   useEffect(() => {
     const debug = new URLSearchParams(window.location.search).get("debug") === "1";
-    const tier = detectTier();
+    let tier: Tier = "none";
+    try {
+      tier = detectTier();
+    } catch {
+      // A failed or restricted GPU probe must not prevent the site diagnostics from mounting.
+      tier = "none";
+    }
     const frame = window.requestAnimationFrame(() => setStage({ ready: true, debug, tier }));
     return () => window.cancelAnimationFrame(frame);
   }, []);
