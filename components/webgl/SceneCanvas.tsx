@@ -15,9 +15,10 @@ function CanvasVisibility() {
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-webgl-active]"));
     const visibleTargets = new Set<Element>();
     let pageVisible = document.visibilityState === "visible";
+    let fallbackVisible = false;
 
     const updateLoop = () => {
-      setFrameloop(pageVisible && visibleTargets.size > 0 ? "always" : "never");
+      setFrameloop(pageVisible && (fallbackVisible || visibleTargets.size > 0) ? "always" : "never");
     };
 
     const onVisibilityChange = () => {
@@ -33,8 +34,8 @@ function CanvasVisibility() {
     }
 
     if (!("IntersectionObserver" in window)) {
-      pageVisible = document.visibilityState === "visible";
-      setFrameloop(pageVisible ? "always" : "never");
+      fallbackVisible = true;
+      updateLoop();
       return () => document.removeEventListener("visibilitychange", onVisibilityChange);
     }
 
