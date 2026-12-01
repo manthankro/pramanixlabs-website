@@ -302,3 +302,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   .work-card:after { display: none; }
   .button:hover span { transform: none; }
 }
+
+/* Keep the animated service carousel inside the tablet viewport. */
+@media (max-width: 900px) {
+  .service-stage { overflow: hidden; }
+}
