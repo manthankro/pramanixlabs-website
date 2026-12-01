@@ -1,0 +1,4 @@
+# Pramanix Labs website — source of truth
+Follow docs/PLAYBOOK.md exactly. One phase per PR; do not invent. Brand: #06070A, #F2F1ED, logo teal #007B93, screen cyan #19C3E6. Typography Instrument Serif, Geist, Geist Mono. Use exact logo SVG geometry in Chapter 06. No stock tech clichés, purple gradients, blanket glassmorphism or emoji.
+
+Non-negotiables: server-render all text; one persistent WebGL Canvas; touch/low-GPU/reduced-motion/no-WebGL fallbacks; animate only transform/opacity/clip-path/filter; semantic landmarks, one h1, skip link, visible focus, keyboard controls, alt text and aria-live; never fabricate clients, metrics, testimonials or product features. Targets: LCP <2s, CLS <.05, INP <200ms, initial JS <180KB gz, Lighthouse performance >=90 and a11y/best-practices/SEO=100. Run pnpm lint && pnpm typecheck && pnpm build && pnpm test. One phase per PR; review preview before next phase.

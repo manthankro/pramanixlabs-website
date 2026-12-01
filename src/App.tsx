@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import HomePage from './pages/HomePage'
-import AdminPage from './pages/AdminPage'
+import HomePage from './legacy-pages/HomePage'
+import AdminPage from './legacy-pages/AdminPage'
 
 type Route = 'home' | 'admin'
 

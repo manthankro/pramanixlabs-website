@@ -1,0 +1,1 @@
+import{HomePage}from"@/components/sections/HomeSections";export default function Home(){return <HomePage/>}

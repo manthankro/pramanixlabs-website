@@ -1,0 +1,1 @@
+export function Marquee({items}:{items:string[]}){const line=items.join("   /   ")+"   /   ";return <div className="ui-marquee" aria-label={items.join(", ")}><div aria-hidden="true">{line}{line}</div></div>}
