@@ -37,7 +37,7 @@ test("tablet hero and work grid use single-column layouts", async ({ page }) => 
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/");
   const columns = await page.locator(".hero-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns);
-  expect(columns.trim().split(/\\s+/)).toHaveLength(1);
+  expect(columns.trim().split(/\s+/)).toHaveLength(1);
   const workColumns = await page.locator(".work-grid-all").evaluate(el => getComputedStyle(el).gridTemplateColumns);
-  expect(workColumns.trim().split(/\\s+/)).toHaveLength(2);
+  expect(workColumns.trim().split(/\s+/)).toHaveLength(2);
 });
