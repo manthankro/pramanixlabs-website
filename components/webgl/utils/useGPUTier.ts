@@ -9,20 +9,24 @@ export function detectTier(): Tier {
   if (typeof window === "undefined") return "none";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "none";
 
-  const probe = document.createElement("canvas");
-  const context = probe.getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-  if (!context) return "none";
+  try {
+    const probe = document.createElement("canvas");
+    const context = probe.getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!context) return "none";
 
-  // Release the temporary probe context before the shared Three.js renderer starts.
-  const loseContext = context.getExtension("WEBGL_lose_context");
-  loseContext?.loseContext();
+    // Release the temporary probe context before the shared Three.js renderer starts.
+    context.getExtension("WEBGL_lose_context")?.loseContext();
 
-  const cores = navigator.hardwareConcurrency ?? 4;
-  const memory = (navigator as NavigatorWithDeviceMemory).deviceMemory ?? 4;
-  const touch = window.matchMedia("(pointer: coarse)").matches;
+    const cores = navigator.hardwareConcurrency ?? 4;
+    const memory = (navigator as NavigatorWithDeviceMemory).deviceMemory ?? 4;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
 
-  if (cores <= 4 || memory <= 4) return "low";
-  return touch ? "mid" : "high";
+    if (cores <= 4 || memory <= 4) return "low";
+    return touch ? "mid" : "high";
+  } catch {
+    // GPU APIs can be unavailable in restricted, headless, or privacy-hardened browsers.
+    return "none";
+  }
 }
 
 export function lowerTier(tier: Tier): Tier {
