@@ -6,7 +6,9 @@
 
 ## Scope and evidence
 
-The current repository and homepage source were inspected. Existing copy was extracted to [old-copy.md](./old-copy.md). The live URL could not be opened by the available page-inspection service, so visual screenshots, Lighthouse measurements and axe results have **not** been fabricated. The PDF explicitly requires screenshots at 1440px and 390px plus Lighthouse and axe before implementation. Those browser-based checks remain outstanding and should be completed against the live page and a preview.
+The repository source and live homepage text/DOM were inspected. Existing copy was extracted to [old-copy.md](./old-copy.md). The live page is accessible in the connected browser and its page content was reviewed. However, the available browser read interface does not expose screenshots or viewport resizing, so the required 1440px and 390px visual captures have **not** been completed. Lighthouse desktop/mobile measurements and axe results are also pending; no scores or visual observations have been fabricated.
+
+The user's supplied URL is the same production URL recorded above. Use it as the source for the baseline review, not as a request to create a different website.
 
 ## Findings against the playbook
 
@@ -37,7 +39,7 @@ The current repository and homepage source were inspected. Existing copy was ext
 ## Required implementation sequence
 
 Follow the PDF's Phase 0–12 sequence, one focused phase/PR at a time:
-- Phase 0: finish live browser screenshots at 1440px and 390px, Lighthouse (desktop/mobile), axe and screenshot archive. This remains pending due to browser access.
+- Phase 0: visual screenshots at 1440px and 390px, Lighthouse (desktop/mobile), axe and screenshot archive. Page text/DOM review is complete; viewport screenshots, Lighthouse and axe remain pending because the current connected browser interface cannot provide those outputs.
 - Phase 1: foundation and route/rendering architecture.
 - Phase 2: accessible UI kit and styleguide.
 - Phase 3: all nine static homepage sections, complete without WebGL.
