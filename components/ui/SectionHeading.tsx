@@ -1,0 +1,1 @@
+export function SectionHeading({number,title,lead}:{number:string;title:string;lead?:string}){return <div className="section-heading"><p className="eyebrow">{number} / PRAMANIX LABS</p><h2>{title}</h2>{lead&&<p className="section-lead">{lead}</p>}</div>}
