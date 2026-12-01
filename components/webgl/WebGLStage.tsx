@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 
 const Scene = dynamic(() => import("./SceneCanvas").then((module) => module.SceneCanvas), {
@@ -8,16 +8,24 @@ const Scene = dynamic(() => import("./SceneCanvas").then((module) => module.Scen
   loading: () => null,
 });
 
+const subscribeToLocation = () => () => {};
+const getDebugSnapshot = () =>
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("debug") === "1";
+const getServerDebugSnapshot = () => false;
+
 export function WebGLStage() {
-  // Keep the server and first client render identical; inspect the URL after hydration.
+  // useSyncExternalStore keeps SSR and hydration consistent, then reads the URL
+  // snapshot on the client without setting state synchronously inside an effect.
+  const debugEnabled = useSyncExternalStore(
+    subscribeToLocation,
+    getDebugSnapshot,
+    getServerDebugSnapshot,
+  );
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const debugEnabled = new URLSearchParams(window.location.search).get("debug") === "1";
-    if (debugEnabled) {
-      setReady(true);
-      return;
-    }
+    if (debugEnabled) return;
 
     let first = 0;
     let second = 0;
@@ -34,7 +42,7 @@ export function WebGLStage() {
       window.cancelAnimationFrame(first);
       window.cancelAnimationFrame(second);
     };
-  }, []);
+  }, [debugEnabled]);
 
-  return ready ? <Scene /> : null;
+  return debugEnabled || ready ? <Scene /> : null;
 }
