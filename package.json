@@ -2,7 +2,7 @@
   "name": "pramanixlabs-website",
   "version": "2.0.0",
   "private": true,
-  "packageManager": "pnpm@10.4.1",
+  "packageManager": "pnpm@10.28.2",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
