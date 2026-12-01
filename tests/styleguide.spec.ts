@@ -23,5 +23,5 @@ test("styleguide has no serious accessibility violations", async ({ page }) => {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  expect(results.violations.filter((violation) => violation.impact === "critical" || violation.impact === "serious")).toEqual([]);
+  expect(results.violations).toEqual([]);
 });
