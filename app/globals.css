@@ -84,7 +84,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .service-arrows button:hover{border-color:var(--accent);color:var(--accent)}
 .service-stage{position:relative;min-height:410px;perspective:1400px;outline:none}
 .service-stage:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
-.service-card{position:absolute;inset:0;width:min(52%,520px);height:390px;margin:auto;padding:30px;border:1px solid var(--line-strong);background:linear-gradient(145deg,#12171c,#090b0e);display:flex;flex-direction:column;transform:rotateY(calc(var(--card-index)*18deg)) translateX(calc(var(--card-index)*62%)) scale(calc(1 - min(abs(var(--card-index)),3)*.1));opacity:calc(1 - min(abs(var(--card-index)),3)*.3);transition:transform .65s var(--ease-expo),opacity .5s,border-color .4s;backface-visibility:hidden;pointer-events:none}
+.service-card{position:absolute;inset:0;width:min(52%,520px);height:390px;margin:auto;padding:30px;border:1px solid var(--line-strong);background:linear-gradient(145deg,#12171c,#090b0e);display:flex;flex-direction:column;transform:rotateY(calc(var(--direction)*var(--distance)*18deg)) translateX(calc(var(--direction)*var(--distance)*62%)) scale(calc(1 - var(--distance)*.1));opacity:calc(1 - var(--distance)*.3);transition:transform .65s var(--ease-expo),opacity .5s,border-color .4s;backface-visibility:hidden;pointer-events:none}
 .service-card[aria-hidden=false]{z-index:4;pointer-events:auto;border-color:rgba(25,195,230,.55)}
 .service-number{color:var(--mute);font:10px var(--font-geist-mono),monospace;letter-spacing:.15em}
 .service-glyph{margin:auto 0 18px;color:var(--accent);font:58px var(--font-geist-mono),monospace}
