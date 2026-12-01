@@ -9,29 +9,32 @@ const Scene = dynamic(() => import("./SceneCanvas").then((module) => module.Scen
 });
 
 export function WebGLStage() {
-  const [ready, setReady] = useState(
-    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("debug") === "1",
-  );
+  // Keep the server and first client render identical; inspect the URL after hydration.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (ready) return;
+    const debugEnabled = new URLSearchParams(window.location.search).get("debug") === "1";
+    if (debugEnabled) {
+      setReady(true);
+      return;
+    }
 
     let first = 0;
     let second = 0;
     const idle = window.requestIdleCallback?.(() => setReady(true), { timeout: 1800 });
 
     if (idle === undefined) {
-      first = requestAnimationFrame(() => {
-        second = requestAnimationFrame(() => setReady(true));
+      first = window.requestAnimationFrame(() => {
+        second = window.requestAnimationFrame(() => setReady(true));
       });
     }
 
     return () => {
       if (idle !== undefined) window.cancelIdleCallback?.(idle);
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
+      window.cancelAnimationFrame(first);
+      window.cancelAnimationFrame(second);
     };
-  }, [ready]);
+  }, []);
 
   return ready ? <Scene /> : null;
 }
