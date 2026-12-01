@@ -1,0 +1,1 @@
+import type{MetadataRoute}from"next";export default function sitemap():MetadataRoute.Sitemap{return ["/","/products","/agents","/services","/work","/about","/contact"].map(p=>({url:"https://pramanixlabs-website.vercel.app"+p,lastModified:new Date(),priority:p==="/"?1:.7}))}
