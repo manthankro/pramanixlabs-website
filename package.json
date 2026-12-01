@@ -36,5 +36,8 @@
     "@axe-core/playwright": "^4.10.2",
     "@types/three": "^0.174.0"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  }
 }
