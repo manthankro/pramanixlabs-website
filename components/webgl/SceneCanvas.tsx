@@ -33,7 +33,6 @@ function CanvasVisibility() {
     }
 
     if (!("IntersectionObserver" in window)) {
-      visibleTargets.add(...[]);
       pageVisible = document.visibilityState === "visible";
       setFrameloop(pageVisible ? "always" : "never");
       return () => document.removeEventListener("visibilitychange", onVisibilityChange);
