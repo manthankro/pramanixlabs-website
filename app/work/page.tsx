@@ -1,0 +1,1 @@
+export const metadata={title:"Selected Work"};export default function Work(){return <main id="main-content" className="shell page-shell"><p className="eyebrow">04 / Selected Work</p><h1 className="display">Proof in the work.</h1><p className="lead">A transparent view of projects in development, controlled evaluation, public repositories and exploration.</p></main>}

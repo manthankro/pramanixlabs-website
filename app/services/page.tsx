@@ -1,0 +1,1 @@
+export const metadata={title:"Services"};export default function Services(){return <main id="main-content" className="shell page-shell"><p className="eyebrow">03 / Services</p><h1 className="display">Build with us.</h1><p className="lead">AI systems, SaaS products, web and mobile applications, custom software and automation.</p></main>}

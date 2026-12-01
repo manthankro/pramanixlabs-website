@@ -1,0 +1,1 @@
+export const metadata={title:"About"};export default function About(){return <main id="main-content" className="shell page-shell"><p className="eyebrow">05 / About Pramanix</p><h1 className="display">Technology, built with purpose.</h1><p className="lead">An independent technology studio based in Pune, India, focused on building practical products and software.</p></main>}
