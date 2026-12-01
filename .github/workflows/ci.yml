@@ -8,9 +8,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # package-lock.json is being bootstrapped separately; npm install keeps
-      # this workflow aligned with the repository's declared package manager.
-      - run: npm install --no-audit --no-fund
+      - name: Install dependencies and generate npm lockfile
+        run: npm install --no-audit --no-fund
+      - name: Preserve generated lockfile for repository bootstrap
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-lockfile-bootstrap
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
