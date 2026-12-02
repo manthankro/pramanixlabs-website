@@ -272,7 +272,7 @@ function useProductMode() {
 
 export function ProductStory({ items }: { items: Project[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null!);
   const progress = useRef({ value: 0 });
   const [active, setActive] = useState(0);
   const { mode, tier } = useProductMode();
