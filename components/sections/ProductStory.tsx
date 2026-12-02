@@ -178,6 +178,7 @@ const particleFragmentShader = `
 `;
 
 function ParticleMorph({ progress, tier, count }: { progress: React.MutableRefObject<{ value: number }>; tier: Tier; count: number }) {
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
   const resources = useMemo(() => {
     const samples = [0, 1, 2, 3].map((shape) => sampleShape(shape, count));
     const geometry = new THREE.BufferGeometry();
@@ -207,15 +208,22 @@ function ParticleMorph({ progress, tier, count }: { progress: React.MutableRefOb
     return { geometry, material };
   }, [count, tier]);
 
-  useFrame((state) => {
-    resources.material.uniforms.uProgress.value = THREE.MathUtils.clamp(progress.current.value, 0, 2.999);
-    resources.material.uniforms.uTime.value = state.clock.elapsedTime;
-  });
-
-  useEffect(() => () => {
-    resources.geometry.dispose();
-    resources.material.dispose();
+  useEffect(() => {
+    const material = resources.material;
+    materialRef.current = material;
+    return () => {
+      materialRef.current = null;
+      resources.geometry.dispose();
+      material.dispose();
+    };
   }, [resources]);
+
+  useFrame((state) => {
+    const material = materialRef.current;
+    if (!material) return;
+    material.uniforms.uProgress.value = THREE.MathUtils.clamp(progress.current.value, 0, 2.999);
+    material.uniforms.uTime.value = state.clock.elapsedTime;
+  });
 
   return <points geometry={resources.geometry} material={resources.material} frustumCulled={false} />;
 }
@@ -272,9 +280,10 @@ export function ProductStory({ items }: { items: Project[] }) {
 
   useEffect(() => {
     if (mode !== "pinned" || !sectionRef.current || !stageRef.current) return;
+    const progressState = progress.current;
     gsap.registerPlugin(ScrollTrigger);
-    const updateActive = () => setActive(Math.min(items.length - 1, Math.floor(progress.current.value + 0.5)));
-    const tween = gsap.to(progress.current, {
+    const updateActive = () => setActive(Math.min(items.length - 1, Math.floor(progressState.value + 0.5)));
+    const tween = gsap.to(progressState, {
       value: items.length,
       ease: "none",
       scrollTrigger: {
@@ -288,7 +297,7 @@ export function ProductStory({ items }: { items: Project[] }) {
     return () => {
       tween.scrollTrigger?.kill();
       tween.kill();
-      progress.current.value = 0;
+      progressState.value = 0;
     };
   }, [items.length, mode]);
 
