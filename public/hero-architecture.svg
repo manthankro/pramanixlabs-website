@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" fill="none">
+  <defs>
+    <linearGradient id="room" x1="165" y1="190" x2="1000" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17232B"/>
+      <stop offset=".48" stop-color="#0C1116"/>
+      <stop offset="1" stop-color="#07090D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="300" y1="300" x2="920" y2="810" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29353B" stop-opacity=".66"/>
+      <stop offset=".5" stop-color="#11191F" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#071016" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="600" y1="630" x2="600" y2="1300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B272E" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#080A0D" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(0 540 -580 0 604 462)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8CABB5" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#8CABB5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 7.5H8" stroke="#D1D9D9" stroke-opacity=".025"/>
+    </pattern>
+  </defs>
+  <path fill="#080B0F" d="M0 0h1200v1300H0z"/>
+  <path fill="url(#room)" d="M0 0h1200v1300H0z"/>
+  <path fill="url(#light)" d="M0 0h1200v1300H0z"/>
+  <path fill="#121A1F" d="m0 0 255 210h690L1200 0z"/>
+  <path fill="#0C1217" d="m255 210 345 287 345-287z"/>
+  <path stroke="#B4C1C5" stroke-opacity=".16" d="M0 0 600 497 1200 0M255 210h690M0 84l520 416M1200 84 680 500"/>
+  <path fill="url(#glass)" d="M255 210h690v555H255z"/>
+  <path fill="#11191E" fill-opacity=".76" d="M302 256h596v454H302z"/>
+  <path stroke="#B5C0C3" stroke-opacity=".2" d="M302 256h596v454H302zM451 256v454m149-454v454m149-454v454M302 408h596M302 559h596"/>
+  <path fill="#080D11" fill-opacity=".72" d="M451 408h149v151H451zM749 559h149v151H749z"/>
+  <path stroke="#D3DDDE" stroke-opacity=".12" d="m0 1300 302-590m898 590L898 710M0 1150l451-440m749 440L749 710M0 1040l600-330m600 330L600 710"/>
+  <path fill="url(#floor)" d="M0 710h1200v590H0z"/>
+  <path stroke="#19C3E6" stroke-opacity=".38" d="M600 497v803"/>
+  <path stroke="#DCE5E7" stroke-opacity=".095" d="M0 811h1200M0 920h1200M0 1040h1200M0 1174h1200M150 0v1300m900-1300v1300"/>
+  <path stroke="#19C3E6" stroke-opacity=".58" stroke-width="2" d="M588 497h24M600 485v24"/>
+  <path fill="url(#grain)" d="M0 0h1200v1300H0z"/>
+</svg>
