@@ -17,12 +17,14 @@ test("product sequence keeps current project records and never substitutes the o
     const html = page.locator("html");
     const tier = await html.getAttribute("data-webgl-tier");
     await expect(story.locator(".product-story-stage")).toHaveAttribute("data-particle-budget", tier === "high" ? "20000" : "8000");
-    const bounds = await story.boundingBox();
-    expect(bounds).not.toBeNull();
-    const height = bounds?.height ?? 0;
-    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), (bounds?.y ?? 0) + height * 0.72);
+    const storyScrollRange = await story.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return { top: bounds.top + window.scrollY, range: bounds.height - window.innerHeight };
+    });
+    expect(storyScrollRange.range).toBeGreaterThan(0);
+    await page.evaluate((scrollY) => window.scrollTo({ top: scrollY, behavior: "instant" }), storyScrollRange.top + storyScrollRange.range * 0.72);
     await expect(story).toHaveAttribute("data-active-index", "2");
-    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), (bounds?.y ?? 0) + height * 0.18);
+    await page.evaluate((scrollY) => window.scrollTo({ top: scrollY, behavior: "instant" }), storyScrollRange.top + storyScrollRange.range * 0.18);
     await expect(story).toHaveAttribute("data-active-index", "0");
     await html.evaluate((element) => { element.setAttribute("data-webgl-tier", "low"); });
     await expect(story).toHaveAttribute("data-mode", "static");
