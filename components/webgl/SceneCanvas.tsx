@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor, Preload, View } from "@react-three/drei";
 import { TierContext } from "./TierContext";
@@ -63,9 +63,15 @@ function SceneStats({ onUpdate }: { onUpdate: (stats: Stats) => void }) {
   return null;
 }
 
-export function SceneCanvas({ initialTier, onStats }: { initialTier: Tier; onStats: (stats: Stats) => void }) {
+export function SceneCanvas({ initialTier, onStats, onTierChange }: { initialTier: Tier; onStats: (stats: Stats) => void; onTierChange: (tier: Tier) => void }) {
   const [tier, setTier] = useState<Tier>(initialTier);
   const dpr: [number, number] = tier === "high" ? [1, 1.75] : tier === "mid" ? [1, 1.25] : [1, 1];
+
+  const changeTier = useCallback((nextTier: Tier) => {
+    if (nextTier === tier) return;
+    setTier(nextTier);
+    onTierChange(nextTier);
+  }, [onTierChange, tier]);
 
   return (
     <TierContext.Provider value={tier}>
@@ -79,10 +85,10 @@ export function SceneCanvas({ initialTier, onStats }: { initialTier: Tier; onSta
       >
         <CanvasVisibility />
         <PerformanceMonitor
-          onDecline={() => setTier((current) => lowerTier(current))}
-          onIncline={() => setTier((current) => raiseTier(current))}
+          onDecline={() => changeTier(lowerTier(tier))}
+          onIncline={() => changeTier(raiseTier(tier))}
           flipflops={3}
-          onFallback={() => setTier("low")}
+          onFallback={() => changeTier("low")}
         />
         <View.Port />
         <Preload all />

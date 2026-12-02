@@ -14,6 +14,9 @@ test("product sequence keeps current project records and never substitutes the o
 
   const mode = await story.getAttribute("data-mode");
   if (mode === "pinned") {
+    const html = page.locator("html");
+    const tier = await html.getAttribute("data-webgl-tier");
+    await expect(story.locator(".product-story-stage")).toHaveAttribute("data-particle-budget", tier === "high" ? "20000" : "8000");
     const bounds = await story.boundingBox();
     expect(bounds).not.toBeNull();
     const height = bounds?.height ?? 0;
@@ -21,8 +24,16 @@ test("product sequence keeps current project records and never substitutes the o
     await expect(story).toHaveAttribute("data-active-index", "2");
     await page.evaluate((scrollY) => window.scrollTo(0, scrollY), (bounds?.y ?? 0) + height * 0.18);
     await expect(story).toHaveAttribute("data-active-index", "0");
+    await html.evaluate((element) => { element.setAttribute("data-webgl-tier", "low"); });
+    await expect(story).toHaveAttribute("data-mode", "static");
+    for (const name of ["Restovra", "KavachScan", "Pramanix AI"]) {
+      await expect(story.getByRole("heading", { name })).toBeVisible();
+    }
+    await expect(story.locator(".product-story-stage")).toHaveAttribute("data-particle-budget", "0");
   } else {
     await expect(story).toHaveAttribute("data-mode", "static");
+    const staticHeight = await story.evaluate((element) => element.getBoundingClientRect().height);
+    expect(staticHeight).toBeGreaterThanOrEqual(2_700);
     for (const name of ["Restovra", "KavachScan", "Pramanix AI"]) {
       await expect(story.getByRole("heading", { name })).toBeVisible();
     }

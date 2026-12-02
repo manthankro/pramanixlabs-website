@@ -240,7 +240,7 @@ function ProjectSymbol({ index }: { index: number }) {
 }
 
 function useProductMode() {
-  const [mode, setMode] = useState<"loading" | "pinned" | "static">("loading");
+  const [mode, setMode] = useState<"pinned" | "static">("static");
   const [tier, setTier] = useState<Tier>("none");
   useEffect(() => {
     const update = () => {
@@ -282,7 +282,7 @@ export function ProductStory({ items }: { items: Project[] }) {
     if (mode !== "pinned" || !sectionRef.current || !stageRef.current) return;
     const progressState = progress.current;
     gsap.registerPlugin(ScrollTrigger);
-    const updateActive = () => setActive(Math.min(items.length - 1, Math.floor(progressState.value + 0.5)));
+    const updateActive = () => setActive(Math.min(items.length - 1, Math.floor(progressState.value)));
     const tween = gsap.to(progressState, {
       value: items.length,
       ease: "none",
@@ -333,7 +333,7 @@ export function ProductStory({ items }: { items: Project[] }) {
             );
           })}
         </div>
-        <div ref={stageRef} className="product-story-stage" data-webgl-active>
+        <div ref={stageRef} className="product-story-stage" data-webgl-active data-particle-budget={mode === "pinned" ? count : 0}>
           <div className="product-stage-art" role="img" aria-label="Abstract particles transition from the Pramanix mark into three project studies">
             {mode === "pinned" ? (
               <View track={stageRef} className="product-particle-view">

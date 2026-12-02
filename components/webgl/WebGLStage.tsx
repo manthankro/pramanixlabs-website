@@ -16,6 +16,9 @@ export function WebGLStage() {
   const [stage, setStage] = useState<StageState>({ ready: false, debug: false, tier: "none" });
   const [stats, setStats] = useState<Stats>({ fps: 0, calls: 0 });
   const updateStats = useCallback((next: Stats) => setStats(next), []);
+  const updateTier = useCallback((tier: Tier) => {
+    setStage((current) => current.tier === tier ? current : { ...current, tier });
+  }, []);
 
   useEffect(() => {
     const debug = new URLSearchParams(window.location.search).get("debug") === "1";
@@ -34,12 +37,12 @@ export function WebGLStage() {
     if (!stage.ready) return;
     document.documentElement.dataset.webglTier = stage.tier;
     return () => { delete document.documentElement.dataset.webglTier; };
-  }, [stage]);
+  }, [stage.ready, stage.tier]);
 
   return (
     <>
       {stage.ready && stage.tier !== "none" && (
-        <Scene initialTier={stage.tier} onStats={updateStats} />
+        <Scene initialTier={stage.tier} onStats={updateStats} onTierChange={updateTier} />
       )}
       {stage.ready && stage.debug && (
         <output className="webgl-debug" data-testid="webgl-debug" aria-live="off">
