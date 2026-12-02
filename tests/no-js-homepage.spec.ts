@@ -30,6 +30,10 @@ test("homepage content remains readable with JavaScript disabled", async ({ brow
     await expect(main.getByRole("heading", { level: 1 })).toContainText("Intelligence");
     await expect(main.getByRole("heading", { name: /Trust is built/ })).toBeVisible();
     await expect(main.getByRole("heading", { name: /Let's build/ })).toBeVisible();
+    const agents = main.locator("#agents");
+    await expect(agents.getByRole("heading", { name: /Agents that work while you don't/ })).toBeVisible();
+    await expect(agents.getByText("180 AGENTS / TASK TARGETS / SIMULATED")).toBeVisible();
+    await expect(agents.getByRole("button", { name: "Research assistant" })).toBeVisible();
     await expect(main.locator("#products").getByRole("heading", { name: "Restovra" })).toBeVisible();
     await expect(main.locator("#products").getByRole("heading", { name: "KavachScan" })).toBeVisible();
     await expect(main.locator("#products").getByRole("heading", { name: "Pramanix AI" })).toBeVisible();
