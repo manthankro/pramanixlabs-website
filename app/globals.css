@@ -324,3 +324,19 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   letter-spacing: .08em;
   pointer-events: none;
 }
+
+/* Phase 5 hero artwork: a static architectural image remains visible until the shared canvas is ready. */
+.hero-liquid{background:#080b0f;--mx:50%;--my:50%}
+.hero-liquid .liquid-top{inset:0;background:#080b0f url('/hero-architecture.svg') center/cover no-repeat}
+.hero-liquid .hero-webgl-view{z-index:1!important}
+.hero-liquid .liquid-bottom{z-index:2;mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000 0%,#000 50%,transparent 100%);-webkit-mask-image:radial-gradient(circle 170px at var(--mx) var(--my),#000 0%,#000 50%,transparent 100%)}
+.hero-liquid .liquid-blueprint-grid{background-color:#08181e;background-image:linear-gradient(rgba(25,195,230,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(25,195,230,.14) 1px,transparent 1px);background-size:24px 24px}
+.hero-liquid .liquid-seam{z-index:3;box-shadow:none;background:#19c3e6;opacity:.55}
+.hero-liquid .liquid-fallback-hint{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(25,195,230,.1),transparent 56%);opacity:0}
+.hero-liquid[data-render-mode="static-low"] .liquid-bottom{mask-image:radial-gradient(circle 172px at 50% 50%,#000 0%,#000 44%,transparent 100%);-webkit-mask-image:radial-gradient(circle 172px at 50% 50%,#000 0%,#000 44%,transparent 100%)}
+.hero-liquid[data-render-mode="static-low"] .liquid-fallback-hint,.hero-liquid[data-render-mode="static"] .liquid-fallback-hint{opacity:1}
+.hero-liquid[data-render-mode="webgl"] .liquid-bottom,.hero-liquid[data-render-mode="webgl"] .liquid-seam,.hero-liquid[data-render-mode="webgl"] .liquid-fallback-hint{visibility:hidden}
+.hero-liquid[data-render-mode="webgl"] .liquid-top{visibility:hidden}
+.hero-liquid .liquid-logo{filter:none}
+@media(max-width:650px){.hero-liquid .liquid-bottom{mask-image:radial-gradient(circle 145px at 50% 50%,#000 0%,#000 50%,transparent 100%);-webkit-mask-image:radial-gradient(circle 145px at 50% 50%,#000 0%,#000 50%,transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.hero-liquid .liquid-bottom{transition:none}.hero-liquid .liquid-seam{opacity:.35}}
