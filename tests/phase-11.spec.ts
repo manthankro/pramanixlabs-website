@@ -2,6 +2,8 @@ import { expect, test, devices } from "@playwright/test";
 
 test("layout survives repeated viewport and orientation changes", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("body")).toHaveCSS("margin", "0px");
+  await expect(page.locator(".boot-sequence")).toBeHidden();
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 768, height: 1024 },
@@ -12,11 +14,18 @@ test("layout survives repeated viewport and orientation changes", async ({ page 
   ]) {
     await page.setViewportSize(viewport);
     await expect(page.locator("main h1").first()).toBeVisible();
-    const overflow = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth,
-    }));
+    const overflow = await page.evaluate(() => {
+      const viewportWidth = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll<HTMLElement>("body *")]
+        .map(element => {
+          const bounds = element.getBoundingClientRect();
+          return { selector: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ""}${typeof element.className === "string" && element.className ? `.${element.className.trim().replace(/\s+/g, ".")}` : ""}`, left: Math.round(bounds.left), right: Math.round(bounds.right), width: Math.round(bounds.width), scrollWidth: element.scrollWidth };
+        })
+        .filter(element => element.right > viewportWidth + 1 || element.left < -1)
+        .sort((left, right) => right.right - left.right)
+        .slice(0, 8);
+      return { viewport: viewportWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth, offenders };
+    });
     expect(overflow.document, JSON.stringify({ requested: viewport, ...overflow })).toBeLessThanOrEqual(overflow.viewport);
     expect(overflow.body, JSON.stringify({ requested: viewport, ...overflow })).toBeLessThanOrEqual(overflow.viewport);
   }
@@ -78,8 +87,19 @@ test("product routes remain usable on a touch-device viewport", async ({ browser
     await expect(page.getByRole("button", { name: "View project details" })).toBeVisible();
     await page.getByRole("button", { name: "View project details" }).tap();
     await expect(page.getByRole("heading", { name: "KavachScan", level: 2 })).toBeVisible();
-    const dimensions = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-    expect(dimensions[0]).toBeLessThanOrEqual(dimensions[1]);
+    const dimensions = await page.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll<HTMLElement>("body *")]
+        .map(element => {
+          const bounds = element.getBoundingClientRect();
+          return { selector: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ""}${typeof element.className === "string" && element.className ? `.${element.className.trim().replace(/\s+/g, ".")}` : ""}`, left: Math.round(bounds.left), right: Math.round(bounds.right), width: Math.round(bounds.width) };
+        })
+        .filter(element => element.right > viewport + 1 || element.left < -1)
+        .sort((left, right) => right.right - left.right)
+        .slice(0, 8);
+      return { viewport, document: document.documentElement.scrollWidth, offenders };
+    });
+    expect(dimensions.document, JSON.stringify(dimensions)).toBeLessThanOrEqual(dimensions.viewport);
   } finally {
     await context.close();
   }
