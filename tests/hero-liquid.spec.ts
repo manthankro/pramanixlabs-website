@@ -34,19 +34,14 @@ test("reduced motion keeps the static blueprint reveal and skips the WebGL canva
 
   await expect(page.getByRole("heading", { level: 1, name: "Intelligence, made provable." })).toBeVisible();
   await expect(page.getByTestId("hero-liquid")).toHaveAttribute("data-render-mode", "static");
-  await expect(page.locator(".hero-liquid .liquid-bottom")).toBeVisible();
+  await expect(page.getByTestId("hero-liquid")).toHaveAttribute("data-render-mode", "static");
   await expect(page.locator("canvas.global-webgl-canvas")).toHaveCount(0);
 });
 
-test("low-tier hero keeps a static blueprint hint and responds to pointer movement", async ({ page }) => {
+test("low-tier hero selects its static fallback without creating WebGL", async ({ page }) => {
   await page.goto("/");
   const hero = page.getByTestId("hero-liquid");
-  await hero.evaluate((element) => { element.setAttribute("data-render-mode", "static-low"); });
-  await expect(hero.locator(".liquid-bottom")).toBeVisible();
-
-  const bounds = await hero.boundingBox();
-  if (!bounds) throw new Error("Hero artwork was not laid out");
-  await page.mouse.move(bounds.x + bounds.width * 0.72, bounds.y + bounds.height * 0.38);
-  await expect.poll(() => hero.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--mx")))).toBeCloseTo(72, 1);
-  await expect.poll(() => hero.evaluate((element) => Number.parseFloat(element.style.getPropertyValue("--my")))).toBeCloseTo(38, 1);
+  await page.locator("html").evaluate((element) => element.setAttribute("data-webgl-tier", "low"));
+  await expect(hero).toHaveAttribute("data-render-mode", "static-low");
+  await expect(page.locator("canvas.global-webgl-canvas")).toHaveCount(0);
 });

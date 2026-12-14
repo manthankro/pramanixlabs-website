@@ -4,7 +4,9 @@ import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollMotion } from "@/components/motion/ScrollMotion";
+import { RouteTransition } from "@/components/motion/RouteTransition";
 import { WebGLStage } from "@/components/webgl/WebGLStage";
+import { siteUrl } from "@/src/lib/seo";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -12,7 +14,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", dis
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pramanixlabs-website.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Pramanix Labs — Intelligence, made provable.", template: "%s · Pramanix Labs" },
   description: "An independent technology studio in Pune building AI agents, digital products and custom software.",
   alternates: { canonical: "/" },
@@ -20,13 +22,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
-export const viewport: Viewport = { themeColor: "#06070A", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#080B10", colorScheme: "dark" };
 
 const org = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Pramanix Labs",
-  url: "https://pramanixlabs-website.vercel.app",
+  url: siteUrl,
   email: "pramanixlabs@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -53,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll>
           <Nav />
           <ScrollMotion />
-          {children}
+          <RouteTransition>{children}</RouteTransition>
           <Footer />
         </SmoothScroll>
         <WebGLStage />

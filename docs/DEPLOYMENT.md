@@ -1,5 +1,7 @@
 # Deployment guide
 
+> **Current app:** this repository is a Next.js App Router application hosted on Vercel. Use `npm run build` and `npm run start`; Vercel serves the `.next` output and applies the response headers from `next.config.ts`. The static `dist/`, Vite, and legacy `_headers` / `_redirects` instructions below describe the archived standalone experience and are not the deployment path for the current app. See [Launch readiness](./LAUNCH.md) for the Phase 12 gate.
+
 This repository builds to static files in `dist/` and uses Supabase for auth, data, storage and one Edge Function. Nothing is deployed or provisioned by the repository itself. The steps below are the complete path from a fresh clone to a verified production site.
 
 ## 1. Supabase

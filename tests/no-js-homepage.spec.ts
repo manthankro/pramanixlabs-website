@@ -27,10 +27,17 @@ test("homepage content remains readable with JavaScript disabled", async ({ brow
       await expect(main.locator(section)).toBeVisible();
     }
 
-    await expect(main.getByRole("heading", { level: 1 })).toContainText("Intelligence");
+    await expect(main.getByRole("heading", { level: 1 })).toContainText(/INTELLIGENCE/i);
     await expect(main.getByRole("heading", { name: /Trust is built/ })).toBeVisible();
-    await expect(main.getByRole("heading", { name: /Let's build/ })).toBeVisible();
-    await expect(main.getByRole("link", { name: /Start a project/ })).toBeVisible();
+    await expect(main.getByRole("heading", { name: /Tell us what you're building/i })).toBeVisible();
+    const agents = main.locator("#agents");
+    await expect(agents.getByRole("heading", { name: /Agents that work while you don't/ })).toBeVisible();
+    await expect(agents.getByText("PROJECT SCOPE / EVIDENCE BOUNDARIES")).toBeVisible();
+    await expect(agents.getByText("EVIDENCE NOT CONNECTED")).toBeVisible();
+    await expect(main.locator("#products").getByRole("heading", { name: "Restovra" })).toBeVisible();
+    await expect(main.locator("#products").getByRole("heading", { name: "KavachScan" })).toBeVisible();
+    await expect(main.locator("#products").getByRole("heading", { name: "Pramanix AI" })).toBeVisible();
+    await expect(main.locator("#contact .contact-form")).toBeVisible();
   } finally {
     await page.close();
   }

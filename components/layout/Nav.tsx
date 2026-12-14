@@ -1,2 +1,73 @@
-"use client";import Link from"next/link";import{useEffect,useRef,useState}from"react";import{Logo}from"@/components/brand/Logo";const links=[["/#products","Products"],["/#agents","Agents"],["/#services","Services"],["/#work","Work"],["/about","About"]]as const;
-export function Nav(){const[hidden,setHidden]=useState(false);const last=useRef(0);const menuRef=useRef<HTMLDivElement>(null);const isOpen=()=>Boolean(menuRef.current?.matches(":popover-open"));const closeMenu=()=>menuRef.current?.hidePopover();useEffect(()=>{const onScroll=()=>{const y=window.scrollY;if(isOpen()){setHidden(false);last.current=y;return}if(y<80)setHidden(false);else if(y-last.current>8)setHidden(true);else if(last.current-y>5)setHidden(false);last.current=y};window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll)},[]);function onKey(e:React.KeyboardEvent<HTMLElement>){if(e.key!=="Tab"||!isOpen()||!menuRef.current)return;const nodes=Array.from(menuRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));if(!nodes.length)return;const first=nodes[0],lastNode=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastNode.focus()}else if(!e.shiftKey&&document.activeElement===lastNode){e.preventDefault();first.focus()}}return <><header className={"site-header"+(hidden?" is-hidden":"")}><div className="shell nav-inner"><Link className="brand-lockup" href="/"><Logo className="brand-mark"/><span className="brand-word"><strong>PRAMANIX</strong><span>IMAGINE. BUILD. EVOLVE.</span></span></Link><nav className="nav-links" aria-label="Primary navigation">{links.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</nav><Link className="nav-cta" href="/contact">Start a project ↗</Link><button className="menu-toggle" type="button" popoverTarget="mobile-navigation" popoverTargetAction="toggle" aria-label="Toggle navigation" aria-haspopup="dialog" aria-controls="mobile-navigation">☰</button><div id="mobile-navigation" ref={menuRef} popover="auto" role="dialog" aria-label="Mobile navigation" className="mobile-menu-backdrop"><nav className="mobile-panel" aria-label="Mobile navigation" onKeyDown={onKey}><div className="mobile-menu-top"><span className="mono-label">PRAMANIX LABS / NAVIGATION</span><button className="mobile-menu-close" type="button" popoverTarget="mobile-navigation" popoverTargetAction="hide" aria-label="Close navigation">×</button></div><Link href="/#studio" autoFocus onClick={closeMenu}>Studio <span>01</span></Link>{links.map(([href,label],i)=><Link key={href} href={href} onClick={closeMenu}>{label}<span>0{i+2}</span></Link>)}<Link href="/contact" onClick={closeMenu} className="mobile-menu-cta">Start a project ↗</Link><div className="mobile-menu-foot"><a href="mailto:pramanixlabs@gmail.com">pramanixlabs@gmail.com</a><span>PUNE, INDIA</span></div></nav></div></div></header></>}
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+import { Volume2, VolumeX, X } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { useSound } from "@/src/hooks/useSound";
+import { ContactForm } from "@/components/sections/ContactForm";
+
+const links = [["/#products", "02 // Systems"], ["/#agents", "03 // Agents"], ["/#services", "04 // Capabilities"], ["/#work", "05 // Labs"], ["/#proof", "07 // Proof"], ["/#contact", "08 // Hub"]] as const;
+
+export function Nav() {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const projectDialogRef = useRef<HTMLDialogElement>(null);
+  const sound = useSound();
+  const isOpen = () => Boolean(menuRef.current?.matches(":popover-open"));
+  const closeMenu = () => menuRef.current?.hidePopover();
+  function openProjectDialog() {
+    const dialog = projectDialogRef.current;
+    if (!dialog || dialog.open) return;
+    closeMenu();
+    dialog.showModal();
+    window.requestAnimationFrame(() => dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus());
+  }
+
+  function onKey(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Tab" || !isOpen() || !menuRef.current) return;
+    const nodes = Array.from(menuRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const lastNode = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); lastNode.focus(); }
+    else if (!event.shiftKey && document.activeElement === lastNode) { event.preventDefault(); first.focus(); }
+  }
+
+  return <header className="site-header">
+    <div className="shell nav-inner">
+      <Link className="brand-lockup" href="/">
+        <Logo className="brand-mark" variant="reverse" aria-hidden="true" />
+        <span className="brand-word"><strong>PRAMANIX <span>LABS</span></strong><small>IMAGINE. BUILD. EVOLVE.</small></span>
+      </Link>
+      <nav className="nav-links" aria-label="Primary navigation">{links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+      <div className="nav-actions">
+        <button className="nav-cta" type="button" onClick={openProjectDialog}>[ START PROJECT <span aria-hidden="true">↗</span> ]</button>
+        <button className="nav-sound-toggle" type="button" onClick={sound.toggle} aria-label={sound.enabled ? "Turn interface sounds off" : "Turn interface sounds on"} aria-pressed={sound.enabled} title={sound.enabled ? "Interface sounds on" : "Interface sounds off"}>
+          {sound.enabled ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+        </button>
+        <button className="menu-toggle" type="button" popoverTarget="mobile-navigation" popoverTargetAction="toggle" aria-label="Toggle navigation" aria-haspopup="dialog" aria-controls="mobile-navigation"><span/><span/></button>
+      </div>
+      <div id="mobile-navigation" ref={menuRef} popover="auto" role="dialog" aria-label="Mobile navigation" className="mobile-menu-backdrop">
+        <nav className="mobile-panel" aria-label="Mobile navigation" onKeyDown={onKey}>
+          <div className="mobile-menu-top"><span className="mono-label">PRAMANIX LABS / NAVIGATION</span><button className="mobile-menu-close" type="button" popoverTarget="mobile-navigation" popoverTargetAction="hide" aria-label="Close navigation">×</button></div>
+          <Link href="/#studio" autoFocus onClick={closeMenu}>Studio <span>01</span></Link>
+          {links.map(([href, label]) => <Link key={href} href={href} onClick={closeMenu}>{label}</Link>)}
+          <button type="button" onClick={openProjectDialog} className="mobile-menu-cta">Start a project ↗</button>
+          <div className="mobile-menu-foot"><a href="mailto:pramanixlabs@gmail.com">pramanixlabs@gmail.com</a><span>PUNE, INDIA</span></div>
+        </nav>
+      </div>
+    </div>
+    <dialog ref={projectDialogRef} className="project-start-dialog" aria-labelledby="project-dialog-title" onClick={(event) => { if (event.target === event.currentTarget) projectDialogRef.current?.close(); }}>
+      <div className="project-dialog-frame">
+        <header className="project-dialog-header">
+          <div><span>PROJECT ENQUIRY / 01</span><h2 id="project-dialog-title">Start with the problem.</h2></div>
+          <button type="button" className="project-dialog-close" aria-label="Close project enquiry" onClick={() => projectDialogRef.current?.close()}><X size={18} aria-hidden="true" /></button>
+        </header>
+        <p className="project-dialog-intro">Share a little context. We’ll prepare a draft addressed to Pramanix Labs for you to review.</p>
+        <ContactForm />
+        <p className="project-dialog-foot">No message is sent until you choose Send in your email app.</p>
+      </div>
+    </dialog>
+    <span className="nav-scroll-progress" aria-hidden="true" />
+  </header>;
+}

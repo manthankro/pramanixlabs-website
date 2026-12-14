@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { View } from "@react-three/drei";
-import { Logo } from "@/components/brand/Logo";
 import type { LiquidPointer } from "@/components/sections/LiquidShader";
-
-const LiquidShader = dynamic(() => import("@/components/sections/LiquidShader").then((module) => module.LiquidShader), {
-  ssr: false,
-  loading: () => null,
-});
+import type { HeroWebGLViewProps } from "@/components/sections/HeroWebGLView";
 
 export function HeroLiquid() {
   const ref = useRef<HTMLDivElement>(null!);
   const [renderMode, setRenderMode] = useState<"static" | "static-low" | "webgl">("static");
+  const [WebGLView, setWebGLView] = useState<React.ComponentType<HeroWebGLViewProps> | null>(null);
   const pointer = useRef<LiquidPointer>({ x: 0.5, y: 0.5, velocityX: 0, velocityY: 0, active: false });
 
   useEffect(() => {
@@ -69,17 +63,23 @@ export function HeroLiquid() {
     };
   }, []);
 
+  useEffect(() => {
+    if (renderMode !== "webgl" || WebGLView) return;
+    let cancelled = false;
+    void import("@/components/sections/HeroWebGLView").then((module) => {
+      if (!cancelled) setWebGLView(() => module.HeroWebGLView);
+    });
+    return () => { cancelled = true; };
+  }, [renderMode, WebGLView]);
+
   return (
     <div ref={ref} className="hero-art hero-liquid" data-webgl-active data-render-mode="static" data-testid="hero-liquid" aria-hidden="true">
+      <div className="system-board" />
       <div className="liquid-top" />
-      {renderMode === "webgl" && (
-        <View track={ref} className="hero-webgl-view">
-          <LiquidShader pointer={pointer} />
-        </View>
-      )}
+      {renderMode === "webgl" && WebGLView && <WebGLView track={ref} pointer={pointer} />}
       <div className="liquid-bottom">
         <div className="liquid-blueprint-grid" />
-        <Logo className="liquid-logo" variant="reverse" />
+        <span className="liquid-wordmark">PRAMANIX LABS</span>
       </div>
       <div className="liquid-seam" />
       <div className="liquid-fallback-hint" />

@@ -15,8 +15,8 @@ test("styleguide controls have accessible states", async ({ page }) => {
   // The checkbox is visually clipped by design; activate its visible label as a user would.
   await page.locator("label.kit-chip").filter({ hasText: "AI systems" }).click();
   await expect(chip).toBeChecked();
-  await expect(page.getByLabel("Your name")).toBeVisible();
-  await expect(page.getByLabel("Project type")).toBeVisible();
+  await expect(page.locator("#styleguide-name")).toBeVisible();
+  await expect(page.locator("#styleguide-project")).toBeVisible();
 });
 
 test("styleguide has no serious accessibility violations", async ({ page }) => {

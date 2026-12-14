@@ -1,1 +1,39 @@
-"use client";import{useCallback,useRef,useState}from"react";import{services as items}from"@/src/data/content";export function ServiceCarousel(){const[i,setI]=useState(0);const start=useRef<number|null>(null);const move=useCallback((d:number)=>setI(v=>(v+d+items.length)%items.length),[]);return <section className="service-explorer" aria-label="Explore our services"><div className="service-controls"><span className="mono-label">SERVICE INDEX / {String(i+1).padStart(2,"0")} — 06</span><div className="service-arrows"><button onClick={()=>move(-1)} aria-label="Previous service">←</button><button onClick={()=>move(1)} aria-label="Next service">→</button></div></div><div className="service-stage" role="region" aria-roledescription="carousel" aria-label="Six Pramanix services" onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}if(e.key==="ArrowRight"){e.preventDefault();move(1)}}} tabIndex={0} onPointerDown={e=>{start.current=e.clientX}} onPointerUp={e=>{if(start.current!==null){const d=e.clientX-start.current;if(Math.abs(d)>45)move(d<0?1:-1);start.current=null}}}>{items.map((x,k)=><article key={x.no} className="service-card" aria-label={x.title} aria-hidden={k!==i} style={{"--distance":Math.abs(k-i),"--direction":Math.sign(k-i)} as React.CSSProperties}><span className="service-number">{x.no} / 06</span><div className="service-glyph" aria-hidden="true">{x.mark}</div><h3>{x.title}</h3><p>{x.copy}</p><span className="service-examples">DISCUSS A PROJECT ↗</span></article>)}</div><div className="service-dots" aria-label="Choose a service">{items.map((x,k)=><button key={x.no} aria-label={"Show "+x.title} aria-current={i===k?"true":undefined} onClick={()=>setI(k)}/>)}</div><p className="service-mobile-hint">All six services</p><div className="service-mobile-list">{items.map(x=><article key={x.no}><span>{x.no}</span><div><h3>{x.title}</h3><p>{x.copy}</p></div></article>)}</div></section>}
+import Link from "next/link";
+import { services } from "@/src/data/content";
+
+export function ServiceCarousel() {
+  const [featured, ...otherServices] = services;
+  if (!featured) return null;
+
+  return (
+    <section className="service-explorer service-directory" aria-label="Explore our services">
+      <div className="capability-feature">
+        <div className="capability-feature-art" aria-hidden="true">
+          <span className="capability-node node-input">CONTEXT</span><i/><span className="capability-node node-reason">REASON</span><i/><span className="capability-node node-review">HUMAN REVIEW</span>
+          <small>ILLUSTRATIVE WORKFLOW / NO LIVE EXECUTION</small>
+        </div>
+        <div className="capability-feature-copy">
+          <span>{featured.no} / FEATURED CAPABILITY</span>
+          <h3>{featured.title}</h3>
+          <p>{featured.copy}</p>
+          <Link href="/#contact">Discuss an AI project <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+      <div className="service-directory-list" aria-label="Other capabilities">
+        {otherServices.map((service) => (
+          <details className="directory-entry" key={service.no}>
+            <summary>
+              <span className="directory-number">{service.no}</span>
+              <span className="directory-name">{service.title}</span>
+              <span className="directory-toggle" aria-hidden="true" />
+            </summary>
+            <div className="directory-detail">
+              <p>{service.copy}</p>
+              <Link href="/#contact">Discuss this service <span aria-hidden="true">↗</span></Link>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

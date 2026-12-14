@@ -2,7 +2,6 @@
 "use client"
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Logo } from '@/components/brand/Logo'
 import { PORTFOLIO_BUCKET, supabase } from '@/lib/supabase-browser'
 import type { FormEvent } from 'react'
 import { ArrowUpRight, ImagePlus, Inbox, LayoutList, LockKeyhole, LogOut, RefreshCw } from 'lucide-react'
@@ -29,7 +28,7 @@ type InquiryRow = {
 }
 
 type Phase = 'checking' | 'signed-out' | 'denied' | 'ready'
-function AdminBrand(){return <Link href="/" className="brand-lockup"><Logo className="brand-mark"/><span className="brand-word"><strong>PRAMANIX</strong><span>IMAGINE. BUILD. EVOLVE.</span></span></Link>}
+function AdminBrand(){return <Link href="/" className="brand-lockup"><span className="brand-word"><strong>PRAMANIX LABS</strong><span>IMAGINE. BUILD. EVOLVE.</span></span></Link>}
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
