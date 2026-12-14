@@ -12,6 +12,8 @@ const publicRoutes = [
   "/work",
   "/about",
   "/contact",
+  "/legal/privacy",
+  "/legal/terms",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

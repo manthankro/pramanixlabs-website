@@ -76,7 +76,7 @@ export function ScrollMotion() {
         gsap.fromTo(".footer-hyperspace", { opacity: 0, scaleY: 0.2 }, {
           opacity: 1, scaleY: 1, ease: "none", scrollTrigger: { trigger: ".site-footer", start: "top 90%", end: "top 35%", scrub: true },
         });
-        gsap.utils.toArray<HTMLElement>(".work-card, .work-showcase-card, .lab-notes article").forEach((card) => {
+        gsap.utils.toArray<HTMLElement>(".work-card, .work-showcase-card").forEach((card) => {
           gsap.fromTo(card, { clipPath: "inset(12% 8% 12% 8%)" }, {
             clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: card, start: "top 88%", end: "top 44%", scrub: true },
           });

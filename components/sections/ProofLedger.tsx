@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ProjectArtifactPreview } from "@/components/sections/ProjectArtifactPreview";
 
 export type ProofVerdict = "PASS" | "NEEDS_REVIEW" | "UNSUPPORTED";
 
@@ -149,8 +148,6 @@ export function ProofLedger({
             {activeVerdict.label}
           </span>
         </div>
-
-        <ProjectArtifactPreview system={activeEntry.system} />
 
         <div className="proof-ledger-details">
           <article className="proof-ledger-detail">

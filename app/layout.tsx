@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "en_IN", siteName: "Pramanix Labs", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+  // Non-production deployments stay out of search results. Set VERCEL_ENV=production for the public site.
+  robots:
+    process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
 };
 
 export const viewport: Viewport = { themeColor: "#080B10", colorScheme: "dark" };
@@ -40,7 +45,19 @@ const org = {
     "https://www.linkedin.com/company/pramanix-labs/",
     "https://www.instagram.com/pramanixlabs/",
     "https://github.com/manthankro",
+    "https://github.com/manthankro/pramanixlabs-website",
+    "https://github.com/manthankro/pramanix-ai",
   ],
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Pramanix Labs",
+  url: siteUrl,
+  inLanguage: "en-IN",
+  description: "An independent technology studio in Pune, India, building AI agents, digital products and custom software.",
+  publisher: { "@type": "Organization", name: "Pramanix Labs", url: siteUrl },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -60,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </SmoothScroll>
         <WebGLStage />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       </body>
     </html>
   );

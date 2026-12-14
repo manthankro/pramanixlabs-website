@@ -7,7 +7,7 @@ import { Logo } from "@/components/brand/Logo";
 import { useSound } from "@/src/hooks/useSound";
 import { ContactForm } from "@/components/sections/ContactForm";
 
-const links = [["/#products", "02 // Systems"], ["/#agents", "03 // Agents"], ["/#services", "04 // Capabilities"], ["/#work", "05 // Labs"], ["/#proof", "07 // Proof"], ["/#contact", "08 // Hub"]] as const;
+const links = [["/#products", "02 // Systems"], ["/#agents", "03 // Agents"], ["/#services", "04 // Capabilities"], ["/#work", "05 // Labs"], ["/#process", "06 // Process"], ["/#proof", "07 // Proof"], ["/#contact", "08 // Hub"]] as const;
 
 export function Nav() {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -50,7 +50,7 @@ export function Nav() {
       <div id="mobile-navigation" ref={menuRef} popover="auto" role="dialog" aria-label="Mobile navigation" className="mobile-menu-backdrop">
         <nav className="mobile-panel" aria-label="Mobile navigation" onKeyDown={onKey}>
           <div className="mobile-menu-top"><span className="mono-label">PRAMANIX LABS / NAVIGATION</span><button className="mobile-menu-close" type="button" popoverTarget="mobile-navigation" popoverTargetAction="hide" aria-label="Close navigation">×</button></div>
-          <Link href="/#studio" autoFocus onClick={closeMenu}>Studio <span>01</span></Link>
+          <Link href="/#studio" autoFocus onClick={closeMenu}>01 // Studio</Link>
           {links.map(([href, label]) => <Link key={href} href={href} onClick={closeMenu}>{label}</Link>)}
           <button type="button" onClick={openProjectDialog} className="mobile-menu-cta">Start a project ↗</button>
           <div className="mobile-menu-foot"><a href="mailto:pramanixlabs@gmail.com">pramanixlabs@gmail.com</a><span>PUNE, INDIA</span></div>
