@@ -21,6 +21,15 @@ export function ParticleWordmark() {
           } as CSSProperties} />
         )))}
       </span>
+      <span className="wordmark-drift" aria-hidden="true">
+        {Array.from(WORDMARK).flatMap((character, index) => character === " " ? [] : [0, 1].map((particle) => (
+          <i className="wordmark-drift-dot" key={`${index}-${particle}`} style={{
+            left: `${(index / (WORDMARK.length - 1)) * 100}%`,
+            "--drift-x": `${((index * 9 + particle * 17) % 37) - 18}px`,
+            "--drift-y": `${-10 - ((index * 2 + particle * 5) % 9) * 3}px`,
+          } as CSSProperties} />
+        )))}
+      </span>
     </span>
   );
 }
