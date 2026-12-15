@@ -4,16 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMarkAssembly } from "@/components/motion/BrandMarkAssembly";
 
 const storageKey = "pramanixlabs-home-intro-seen";
+const markDuration = 320;
 
-type EntryPhase = "expanding" | "skipping";
+type EntryPhase = "mark" | "expanding" | "skipping";
 
 export function BootSequence() {
   const [visible, setVisible] = useState(true);
-  const [phase, setPhase] = useState<EntryPhase>("expanding");
-  const phaseRef = useRef<EntryPhase>("expanding");
+  const [phase, setPhase] = useState<EntryPhase>("mark");
+  const [ready, setReady] = useState(false);
+  const phaseRef = useRef<EntryPhase>("mark");
   const visibleRef = useRef(true);
   const revealPublished = useRef(false);
   const timerRef = useRef<number | null>(null);
+  const fallbackRef = useRef<number | null>(null);
+  const readyFrameRef = useRef<number | null>(null);
 
   const revealHomeMark = useCallback(() => {
     if (revealPublished.current) return;
@@ -25,6 +29,8 @@ export function BootSequence() {
     if (!visibleRef.current) return;
     visibleRef.current = false;
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (fallbackRef.current !== null) window.clearTimeout(fallbackRef.current);
+    if (readyFrameRef.current !== null) window.cancelAnimationFrame(readyFrameRef.current);
     revealHomeMark();
     try {
       window.sessionStorage.setItem(storageKey, "1");
@@ -54,9 +60,14 @@ export function BootSequence() {
       return;
     }
 
-    // CSS starts the mark, frame, and hero handoff together on first paint.
-    // This is only a safety net for browsers that do not dispatch animationend.
-    timerRef.current = window.setTimeout(finish, 1250);
+    // Start the visual clock only after hydration so a delayed script load cannot
+    // consume the intro while the browser is still preparing the page.
+    readyFrameRef.current = window.requestAnimationFrame(() => setReady(true));
+    timerRef.current = window.setTimeout(() => {
+      phaseRef.current = "expanding";
+      setPhase("expanding");
+    }, markDuration);
+    fallbackRef.current = window.setTimeout(finish, 1250);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -69,6 +80,8 @@ export function BootSequence() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (fallbackRef.current !== null) window.clearTimeout(fallbackRef.current);
+      if (readyFrameRef.current !== null) window.cancelAnimationFrame(readyFrameRef.current);
     };
   }, [bypass, finish]);
 
@@ -77,7 +90,7 @@ export function BootSequence() {
   return (
     <>
       <div
-        className={`boot-sequence is-${phase}`}
+        className={`boot-sequence is-${phase}${ready ? " is-ready" : ""}`}
         role="region"
         aria-label="Pramanix Labs introduction. Press Escape, Enter, or Space to skip."
         onClick={bypass}
