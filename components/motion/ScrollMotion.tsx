@@ -40,8 +40,8 @@ export function ScrollMotion() {
 
         const terminalCode = document.querySelector<HTMLElement>(".hero-copy .eyebrow code");
         if (terminalCode) {
-          gsap.fromTo(terminalCode, { clipPath: "inset(0 100% 0 0)" }, {
-            clipPath: "inset(0 0% 0 0)", duration: 0.9, delay: 0.12, ease: "steps(19)",
+          gsap.fromTo(terminalCode, { x: -8, opacity: 0 }, {
+            x: 0, opacity: 1, duration: 0.32, delay: 0.1, ease: "power2.out", clearProps: "transform,opacity",
           });
         }
 
