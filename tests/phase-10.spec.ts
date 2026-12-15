@@ -54,7 +54,7 @@ test("product device details flip accessibly and keep the persistent canvas moun
   expect(await canvas.count()).toBe(canvasCount);
 });
 
-test("sitemap includes indexable route profiles and excludes private utility and draft legal pages", async ({ request }) => {
+test("sitemap includes indexable route profiles and published legal pages, and excludes private utilities", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBeTruthy();
   const xml = await response.text();
@@ -62,8 +62,8 @@ test("sitemap includes indexable route profiles and excludes private utility and
   expect(xml).toContain("/work/kavachscan");
   expect(xml).not.toContain("/admin");
   expect(xml).not.toContain("/styleguide");
-  expect(xml).not.toContain("/legal/privacy");
-  expect(xml).not.toContain("/legal/terms");
+  expect(xml).toContain("/legal/privacy");
+  expect(xml).toContain("/legal/terms");
   const robotsResponse = await request.get("/robots.txt");
   const robots = await robotsResponse.text();
   expect(robotsResponse.ok()).toBeTruthy();

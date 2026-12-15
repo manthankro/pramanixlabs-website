@@ -14,7 +14,9 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     const stateIndex = window.history.state?.idx;
     const currentIndex = typeof stateIndex === "number" ? stateIndex : null;
     const wasBack = currentIndex !== null && previousIndex.current !== null && currentIndex < previousIndex.current;
-    const firstRoute = previousPath.current === null;
+    // A repeated pathname means the effect ran twice on the same page (development Strict Mode),
+    // not a route change. A slide there would shift the layout on first load.
+    const firstRoute = previousPath.current === null || previousPath.current === pathname;
     previousPath.current = pathname;
     previousIndex.current = currentIndex;
     if (firstRoute || !node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
