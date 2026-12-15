@@ -67,12 +67,20 @@ export function ScrollMotion() {
             scrollTrigger: { trigger: ".intake-console", start: "top 82%", toggleActions: "play reverse play reverse" },
           });
         });
-        gsap.fromTo(".cta-cyan-thread", { scaleX: 0.08, opacity: 0.2 }, {
-          scaleX: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ".final-cta", start: "top 84%", end: "top 24%", scrub: true },
-        });
-        gsap.fromTo(".process-progress", { scaleX: 0 }, {
-          scaleX: 1, ease: "none", scrollTrigger: { trigger: ".process-track", start: "top 72%", end: "bottom 55%", scrub: true },
-        });
+        const ctaThread = document.querySelector<HTMLElement>(".cta-cyan-thread");
+        const finalCta = document.querySelector<HTMLElement>(".final-cta");
+        if (ctaThread && finalCta) {
+          gsap.fromTo(ctaThread, { scaleX: 0.08, opacity: 0.2 }, {
+            scaleX: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: finalCta, start: "top 84%", end: "top 24%", scrub: true },
+          });
+        }
+        const processProgress = document.querySelector<HTMLElement>(".process-progress");
+        const processTrack = document.querySelector<HTMLElement>(".process-track");
+        if (processProgress && processTrack) {
+          gsap.fromTo(processProgress, { scaleX: 0 }, {
+            scaleX: 1, ease: "none", scrollTrigger: { trigger: processTrack, start: "top 72%", end: "bottom 55%", scrub: true },
+          });
+        }
         gsap.fromTo(".footer-hyperspace", { opacity: 0, scaleY: 0.2 }, {
           opacity: 1, scaleY: 1, ease: "none", scrollTrigger: { trigger: ".site-footer", start: "top 90%", end: "top 35%", scrub: true },
         });

@@ -13,7 +13,8 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
 
     const trigger = page.getByTestId("polarity-trigger");
     await expect(trigger).toBeVisible();
-    await expect(trigger).toContainText("X");
+    await expect(trigger).toHaveText("[X]");
+    await expect(trigger).toHaveAccessibleName("[X] — Open Polarity Reflex challenge");
 
     await trigger.click();
     const dialog = page.getByRole("dialog", {
