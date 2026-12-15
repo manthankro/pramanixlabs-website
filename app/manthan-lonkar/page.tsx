@@ -35,7 +35,6 @@ const person = {
   url: profileUrl,
   jobTitle: "Founder",
   worksFor: { "@id": `${siteUrl}/#organization` },
-  alumniOf: undefined,
   sameAs: [
     studio.founderUrl,
     "https://github.com/manthankro",
