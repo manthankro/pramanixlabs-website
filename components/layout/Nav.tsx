@@ -1,18 +1,27 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRef } from "react";
-import { Volume2, VolumeX, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { useSound } from "@/src/hooks/useSound";
 import { ContactForm } from "@/components/sections/ContactForm";
+
+const PolarityReflexModal = dynamic(
+  () =>
+    import("@/components/polarity/PolarityReflexModal").then(
+      (mod) => mod.PolarityReflexModal
+    ),
+  { ssr: false }
+);
 
 const links = [["/#products", "02 // Systems"], ["/#agents", "03 // Agents"], ["/#services", "04 // Capabilities"], ["/#work", "05 // Labs"], ["/#process", "06 // Process"], ["/#proof", "07 // Proof"], ["/#contact", "08 // Hub"]] as const;
 
 export function Nav() {
   const menuRef = useRef<HTMLDivElement>(null);
   const projectDialogRef = useRef<HTMLDialogElement>(null);
-  const sound = useSound();
+  const polarityTriggerRef = useRef<HTMLButtonElement>(null);
+  const [polarityOpen, setPolarityOpen] = useState(false);
   const isOpen = () => Boolean(menuRef.current?.matches(":popover-open"));
   const closeMenu = () => menuRef.current?.hidePopover();
   function openProjectDialog() {
@@ -21,6 +30,10 @@ export function Nav() {
     closeMenu();
     dialog.showModal();
     window.requestAnimationFrame(() => dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus());
+  }
+  function closePolarityModal() {
+    setPolarityOpen(false);
+    window.requestAnimationFrame(() => polarityTriggerRef.current?.focus());
   }
 
   function onKey(event: React.KeyboardEvent<HTMLElement>) {
@@ -42,9 +55,7 @@ export function Nav() {
       <nav className="nav-links" aria-label="Primary navigation">{links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
       <div className="nav-actions">
         <button className="nav-cta" type="button" onClick={openProjectDialog}>[ START PROJECT <span aria-hidden="true">↗</span> ]</button>
-        <button className="nav-sound-toggle" type="button" onClick={sound.toggle} aria-label={sound.enabled ? "Turn interface sounds off" : "Turn interface sounds on"} aria-pressed={sound.enabled} title={sound.enabled ? "Interface sounds on" : "Interface sounds off"}>
-          {sound.enabled ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
-        </button>
+        <button ref={polarityTriggerRef} className="nav-polarity-trigger" data-testid="polarity-trigger" type="button" onClick={() => setPolarityOpen(true)} aria-label="Open Polarity Reflex challenge" aria-expanded={polarityOpen} aria-haspopup="dialog" title="Polarity Reflex">[ X ]</button>
         <button className="menu-toggle" type="button" popoverTarget="mobile-navigation" popoverTargetAction="toggle" aria-label="Toggle navigation" aria-haspopup="dialog" aria-controls="mobile-navigation"><span/><span/></button>
       </div>
       <div id="mobile-navigation" ref={menuRef} popover="auto" role="dialog" aria-label="Mobile navigation" className="mobile-menu-backdrop">
@@ -68,6 +79,7 @@ export function Nav() {
         <p className="project-dialog-foot">No message is sent until you choose Send in your email app.</p>
       </div>
     </dialog>
+    {polarityOpen ? <PolarityReflexModal open onClose={closePolarityModal} onProceedToEnquiry={() => { setPolarityOpen(false); openProjectDialog(); }} /> : null}
     <span className="nav-scroll-progress" aria-hidden="true" />
   </header>;
 }
