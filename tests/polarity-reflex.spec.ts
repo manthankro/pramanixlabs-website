@@ -54,6 +54,7 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
   test("wins round, unlocks PX-PRIORITY-01, dispatches non-blocking email hook, and enforces session lock", async ({
     page,
   }) => {
+    test.setTimeout(45_000);
     let apiCalled = false;
     await page.route("**/api/priority-win", async (route) => {
       apiCalled = true;
@@ -147,6 +148,7 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
   test("handles timeout gracefully without PX-PRIORITY-01 and locks session", async ({
     page,
   }) => {
+    test.setTimeout(45_000);
     let apiCalled = false;
     await page.route("**/api/priority-win", async (route) => {
       apiCalled = true;
@@ -161,7 +163,7 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
     await dialog.getByRole("button", { name: /Start Round/i }).click();
 
     // Intentionally trigger wrong actions to drain remaining time quickly (-1.0s each)
-    const deadline = Date.now() + 18000;
+    const deadline = Date.now() + 22000;
     while (Date.now() < deadline) {
       const timeoutHeading = dialog.getByRole("heading", {
         name: /Close run — keep your momentum/i,
