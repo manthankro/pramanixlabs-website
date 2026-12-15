@@ -11,6 +11,7 @@ const publicRoutes = [
   "/services",
   "/work",
   "/about",
+  "/manthan-lonkar",
   "/contact",
   "/legal/privacy",
   "/legal/terms",
