@@ -55,7 +55,7 @@ export function Nav() {
       <nav className="nav-links" aria-label="Primary navigation">{links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
       <div className="nav-actions">
         <button className="nav-cta" type="button" onClick={openProjectDialog}>[ START PROJECT <span aria-hidden="true">↗</span> ]</button>
-        <button ref={polarityTriggerRef} className="nav-polarity-trigger" data-testid="polarity-trigger" type="button" onClick={() => setPolarityOpen(true)} aria-label="X — Open Polarity Reflex challenge" aria-expanded={polarityOpen} aria-haspopup="dialog" title="Polarity Reflex">[ X ]</button>
+        <button ref={polarityTriggerRef} className="nav-polarity-trigger" data-testid="polarity-trigger" type="button" onClick={() => setPolarityOpen(true)} aria-label="[X] — Open Polarity Reflex challenge" aria-expanded={polarityOpen} aria-haspopup="dialog" title="Polarity Reflex">[X]</button>
         <button className="menu-toggle" type="button" popoverTarget="mobile-navigation" popoverTargetAction="toggle" aria-label="Toggle navigation" aria-haspopup="dialog" aria-controls="mobile-navigation"><span/><span/></button>
       </div>
       <div id="mobile-navigation" ref={menuRef} popover="auto" role="dialog" aria-label="Mobile navigation" className="mobile-menu-backdrop">
