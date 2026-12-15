@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" stroke="#19C3E6" stroke-opacity=".19" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.5" fill="#19C3E6" fill-opacity=".42"/>
+    </pattern>
+    <linearGradient id="blueprint" x1="600" y1="0" x2="600" y2="1300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D2830"/>
+      <stop offset="1" stop-color="#071216"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="0" cy="0" r="1" gradientTransform="matrix(0 680 -570 0 600 620)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19C3E6" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#19C3E6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#blueprint)" d="M0 0h1200v1300H0z"/>
+  <path fill="url(#wash)" d="M0 0h1200v1300H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v1300H0z"/>
+  <path stroke="#19C3E6" stroke-opacity=".42" d="M120 210h960M120 1090h960M160 160v980m880-980v980"/>
+  <path stroke="#19C3E6" stroke-opacity=".28" d="M120 244h32m-32 0v32m960-32h-32m32 0v32M120 1056h32m-32 0v-32m960 32h-32m32 0v-32"/>
+  <g transform="translate(348 340) scale(1.18)">
+    <path fill="#F2F1ED" d="M148 108H248V404H148V348H196V284H148V228H196V164H148Z"/>
+    <path fill="#F2F1ED" d="M264 108H364V164H316V228H364V284H316V348H364V404H264Z"/>
+    <rect x="252" y="96" width="8" height="320" fill="#19C3E6"/>
+  </g>
+  <path stroke="#19C3E6" stroke-opacity=".42" d="M600 188v82m0 770v82m-462-472h82m760 0h82"/>
+  <circle cx="600" cy="650" r="328" stroke="#19C3E6" stroke-opacity=".12"/>
+  <circle cx="600" cy="650" r="344" stroke="#19C3E6" stroke-opacity=".08" stroke-dasharray="3 12"/>
+</svg>

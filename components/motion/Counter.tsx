@@ -1,0 +1,1 @@
+export function Counter({value,label}:{value:string;label:string}){return <div className="proof-counter"><strong>{value}</strong><span>{label}</span></div>}

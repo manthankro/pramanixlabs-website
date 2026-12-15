@@ -72,7 +72,7 @@ export const projects: Project[] = [
     code: '04',
     status: 'In exploration',
     description:
-      'An early-stage identity concept in the PramanixLabs portfolio. Scope and product details are still being explored and will be shared once they are defined.',
+      'An early-stage identity concept at Pramanix Labs. Scope and product details are still being explored and will be shared once they are defined.',
     tags: ['Identity', 'Concept'],
     upcoming: true,
     source: 'concept',
