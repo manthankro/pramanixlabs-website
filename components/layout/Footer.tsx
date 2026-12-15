@@ -26,6 +26,7 @@ export function Footer() {
             {["Products", "Agents", "Services", "Work", "About", "Contact"].map((item) => (
               <Link key={item} href={item === "Contact" ? "/contact" : `/${item.toLowerCase()}`}>{item}</Link>
             ))}
+            <Link href="/manthan-lonkar">Founder</Link>
             {socials.map(([href, label]) => <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>)}
             <Link href="/legal/privacy">Privacy</Link>
             <Link href="/legal/terms">Terms</Link>
