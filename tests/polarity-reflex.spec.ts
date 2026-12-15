@@ -89,14 +89,12 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
         break;
       }
 
-      const ruleText = await dialog
-        .locator(".polarity-rule-tag")
-        .innerText()
-        .catch(() => "");
-      const pulsedText = await dialog
-        .locator(".polarity-node.is-pulsed .polarity-node-tag")
-        .innerText()
-        .catch(() => "");
+      const { ruleText, pulsedText } = await dialog.evaluate((root) => ({
+        ruleText: root.querySelector(".polarity-rule-tag")?.textContent ?? "",
+        pulsedText:
+          root.querySelector(".polarity-node.is-pulsed .polarity-node-tag")
+            ?.textContent ?? "",
+      }));
 
       const shouldAct =
         (ruleText.includes("CAPTURE") && pulsedText.trim() === "0x8C") ||
@@ -172,14 +170,12 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
         break;
       }
 
-      const ruleText = await dialog
-        .locator(".polarity-rule-tag")
-        .innerText()
-        .catch(() => "");
-      const pulsedText = await dialog
-        .locator(".polarity-node.is-pulsed .polarity-node-tag")
-        .innerText()
-        .catch(() => "");
+      const { ruleText, pulsedText } = await dialog.evaluate((root) => ({
+        ruleText: root.querySelector(".polarity-rule-tag")?.textContent ?? "",
+        pulsedText:
+          root.querySelector(".polarity-node.is-pulsed .polarity-node-tag")
+            ?.textContent ?? "",
+      }));
 
       const isWrongAction =
         (ruleText.includes("CAPTURE") &&
