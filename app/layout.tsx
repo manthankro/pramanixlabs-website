@@ -55,6 +55,7 @@ const org = {
 const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: "Pramanix Labs",
   url: siteUrl,
   inLanguage: "en-IN",
