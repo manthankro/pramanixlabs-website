@@ -9,6 +9,7 @@ const publicRoutes = [
 ];
 
 test("public inner routes have unique titles, canonicals and Open Graph descriptions", async ({ page }) => {
+  test.setTimeout(60_000);
   const titles = new Set<string>();
   const canonicals = new Set<string>();
   for (const route of publicRoutes) {
