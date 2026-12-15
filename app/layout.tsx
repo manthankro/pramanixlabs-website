@@ -32,7 +32,9 @@ export const viewport: Viewport = { themeColor: "#080B10", colorScheme: "dark" }
 const org = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: "Pramanix Labs",
+  founder: { "@id": `${siteUrl}/manthan-lonkar#person` },
   url: siteUrl,
   email: "pramanixlabs@gmail.com",
   address: {
@@ -53,6 +55,7 @@ const org = {
 const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: "Pramanix Labs",
   url: siteUrl,
   inLanguage: "en-IN",
