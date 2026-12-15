@@ -772,7 +772,7 @@ html,body{background:#000;color:#f2f2f2}body{font-family:var(--font-geist-mono),
 .boot-sequence{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#080A0C;color:#fff;pointer-events:auto}
 .boot-sequence-frame{position:absolute;inset:0;width:min(86vw,720px);height:min(68vh,480px);margin:auto;border:1px solid rgba(255,255,255,.58);transform:scale(.28);transform-origin:center;will-change:transform}
 .boot-sequence-frame:before{position:absolute;top:-1px;left:0;width:100%;height:2px;background:#00CFE8;content:""}
-.boot-sequence-center{position:relative;display:grid;justify-items:center;gap:0;transform:translateY(4px);animation:entry-mark-settle 320ms cubic-bezier(.2,.72,.25,1) both}
+.boot-sequence-center{position:relative;display:grid;justify-items:center;gap:0;transform:translateY(4px);animation:entry-mark-settle 320ms cubic-bezier(.2,.72,.25,1) both,entry-center-exit 160ms ease-out 320ms both}
 .boot-sequence-mark{width:clamp(64px,10vw,104px);height:auto;overflow:visible}
 .boot-sequence .brand-mark-left{transform-origin:248px 256px;animation:entry-left-settle 280ms cubic-bezier(.2,.72,.25,1) both}
 .boot-sequence .brand-mark-right{transform-origin:264px 256px;animation:entry-right-settle 280ms cubic-bezier(.2,.72,.25,1) both}
@@ -783,28 +783,28 @@ html,body{background:#000;color:#f2f2f2}body{font-family:var(--font-geist-mono),
 .boot-sequence-skip{position:absolute;right:max(22px,var(--gutter));bottom:max(22px,env(safe-area-inset-bottom));min-height:44px;padding:0 13px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:9px var(--font-geist-mono),monospace;letter-spacing:.08em;cursor:pointer;transition:border-color 150ms ease,color 150ms ease}
 .boot-sequence-skip span{color:#00CFE8}
 .boot-sequence-skip:hover,.boot-sequence-skip:focus-visible{border-color:#00CFE8;color:#fff;outline:2px solid #00CFE8;outline-offset:3px}
-.boot-sequence.is-expanding{animation:entry-overlay-fade 100ms ease-out 380ms forwards}
-.boot-sequence.is-expanding .boot-sequence-frame{animation:entry-frame-expand 560ms cubic-bezier(.2,.72,.25,1) both}
-.boot-sequence.is-expanding .boot-sequence-center{opacity:0;transform:translateY(-3px) scale(.97);transition:opacity 160ms ease-out,transform 160ms ease-out}
-.boot-sequence.is-expanding .boot-sequence-skip{opacity:0;transition:opacity 120ms ease-out}
+.boot-sequence.is-expanding{animation:entry-overlay-fade 100ms ease-out 780ms forwards}
+.boot-sequence.is-expanding .boot-sequence-frame{animation:entry-frame-expand 560ms cubic-bezier(.2,.72,.25,1) 320ms both}
+.boot-sequence.is-expanding .boot-sequence-skip{animation:entry-center-exit 120ms ease-out 320ms both}
 .boot-sequence.is-skipping{animation:entry-skip 140ms ease-out forwards}
 .boot-sequence.is-skipping .boot-sequence-frame{transform:scale(.28)}
 .boot-sequence.is-skipping .boot-sequence-center,.boot-sequence.is-skipping .boot-sequence-skip{opacity:0;transition:opacity 100ms ease-out}
-.boot-sequence.is-expanding+main .hero-copy{animation:entry-hero-copy 440ms cubic-bezier(.2,.72,.25,1) 45ms both}
-.boot-sequence.is-expanding+main .hero-mark-stage{animation:entry-hero-mark 430ms cubic-bezier(.2,.72,.25,1) 100ms both}
-.boot-sequence.is-expanding+main .hero-visual-wrap{animation:entry-hero-visual 450ms cubic-bezier(.2,.72,.25,1) 130ms both}
+.boot-sequence.is-expanding+main .hero-copy{animation:entry-hero-copy 440ms cubic-bezier(.2,.72,.25,1) 365ms both}
+.boot-sequence.is-expanding+main .hero-mark-stage{animation:entry-hero-mark 430ms cubic-bezier(.2,.72,.25,1) 420ms both}
+.boot-sequence.is-expanding+main .hero-visual-wrap{animation:entry-hero-visual 450ms cubic-bezier(.2,.72,.25,1) 450ms both}
 @keyframes entry-mark-settle{from{opacity:.45;transform:translateY(7px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes entry-left-settle{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
 @keyframes entry-right-settle{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
 @keyframes entry-seam-settle{from{opacity:.4;transform:scaleY(.4)}to{opacity:1;transform:scaleY(1)}}
 @keyframes entry-frame-expand{from{transform:scale(.28)}to{transform:scale(1)}}
-@keyframes entry-overlay-fade{to{opacity:0;visibility:hidden}}
+@keyframes entry-center-exit{to{opacity:0;transform:translate3d(0,-3px,0) scale(.97)}}
+@keyframes entry-overlay-fade{to{opacity:0;visibility:hidden;pointer-events:none}}
 @keyframes entry-skip{to{opacity:0;visibility:hidden}}
 @keyframes entry-hero-copy{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes entry-hero-mark{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes entry-hero-visual{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 @media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:10px}.hero-copy{padding:0}.hero-mark-stage{grid-template-columns:auto 1fr;justify-items:start;justify-content:center;gap:20px;min-height:0;margin-top:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.15);border-left:0;background:none}.hero-mark-stage .brand-mark-assembly{width:68px}.hero-mark-stage>p{text-align:left;margin:0}.hero-mark-stage>p span{max-width:32ch}.boot-sequence-frame{width:86vw;height:min(64vh,520px);transform:scale(.34)}}
-@media(prefers-reduced-motion:reduce){.boot-sequence{display:none!important}.boot-sequence *{animation:none!important;transition:none!important}.hero-mark-stage .brand-mark-assembly{filter:none}}
+@media(prefers-reduced-motion:reduce){.boot-sequence{display:none!important}.boot-sequence *{animation:none!important;transition:none!important}.boot-sequence.is-expanding+main .hero-copy,.boot-sequence.is-expanding+main .hero-mark-stage,.boot-sequence.is-expanding+main .hero-visual-wrap{animation:none!important;opacity:1;transform:none}.hero-mark-stage .brand-mark-assembly{filter:none}}
 /* Homepage motion system: quiet grid, readable reveals, and a traced cyan finish. */
 main{position:relative;isolation:isolate;background-color:#000;background-image:none}
 main>.hero-section,main>.manifesto-section,main>.products-section,main>.agents-section,main>.services-section,main>.work-section,main>.process-section,main>.proof-section,main>.final-cta{background-color:transparent}

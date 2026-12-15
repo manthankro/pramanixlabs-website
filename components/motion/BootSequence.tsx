@@ -4,14 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMarkAssembly } from "@/components/motion/BrandMarkAssembly";
 
 const storageKey = "pramanixlabs-home-intro-seen";
-const markDuration = 320;
 
-type EntryPhase = "mark" | "expanding" | "skipping";
+type EntryPhase = "expanding" | "skipping";
 
 export function BootSequence() {
   const [visible, setVisible] = useState(true);
-  const [phase, setPhase] = useState<EntryPhase>("mark");
-  const phaseRef = useRef<EntryPhase>("mark");
+  const [phase, setPhase] = useState<EntryPhase>("expanding");
+  const phaseRef = useRef<EntryPhase>("expanding");
   const visibleRef = useRef(true);
   const revealPublished = useRef(false);
   const timerRef = useRef<number | null>(null);
@@ -55,10 +54,9 @@ export function BootSequence() {
       return;
     }
 
-    timerRef.current = window.setTimeout(() => {
-      phaseRef.current = "expanding";
-      setPhase("expanding");
-    }, markDuration);
+    // CSS starts the mark, frame, and hero handoff together on first paint.
+    // This is only a safety net for browsers that do not dispatch animationend.
+    timerRef.current = window.setTimeout(finish, 1250);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -84,7 +82,7 @@ export function BootSequence() {
         aria-label="Pramanix Labs introduction. Press Escape, Enter, or Space to skip."
         onClick={bypass}
         onAnimationEnd={(event) => {
-          if (event.target === event.currentTarget && phaseRef.current !== "mark") finish();
+          if (event.target === event.currentTarget && (event.animationName === "entry-overlay-fade" || event.animationName === "entry-skip")) finish();
         }}
       >
         <div className="boot-sequence-frame" aria-hidden="true" />
