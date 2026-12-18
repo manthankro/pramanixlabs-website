@@ -1175,3 +1175,15 @@ nextjs-portal{left:max(16px,env(safe-area-inset-left))!important;bottom:max(16px
   .nav-polarity-trigger::after{animation:none;opacity:.5}
   .hero-actions .button{transition:none}
 }
+/* Keep the compact header inside very narrow phones without dropping the X entry. */
+@media(max-width:360px){
+  .nav-inner{gap:0;padding-inline:0}
+  .brand-lockup{min-width:0;gap:6px;padding-inline-start:0}
+  .brand-mark{width:15px;height:23px;flex:0 0 15px}
+  .brand-word{min-width:0}
+  .brand-word strong{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+  .brand-word small{display:none}
+  .nav-actions{flex:0 0 auto;gap:4px}
+  .nav-polarity-trigger{min-width:44px;padding-inline:6px}
+  .animated-grid-beams{contain:paint}
+}
