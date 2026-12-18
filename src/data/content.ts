@@ -64,7 +64,7 @@ export const projects: Project[] = [
     tags: ['AI', 'Learning', 'Web + Android'],
     upcoming: false,
     source: 'public',
-    href: 'https://github.com/manthankro/pramanix-ai-',
+    href: 'https://github.com/manthankro/pramanix-ai',
   },
   {
     name: 'SECOND LIFE ID',

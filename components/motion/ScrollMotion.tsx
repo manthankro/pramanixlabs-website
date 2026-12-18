@@ -17,8 +17,8 @@ export function ScrollMotion() {
         const manifesto = document.querySelector<HTMLElement>(".manifesto-section");
         if (manifesto) {
           const words = gsap.utils.toArray<HTMLElement>(".manifesto-word", manifesto);
-          gsap.fromTo(words, { y: 18, color: "#b8b8b8" }, {
-            y: 0, color: "#f2f2f2", duration: 0.72, ease: "power3.out", stagger: 0.065,
+          gsap.fromTo(words, { y: 18, opacity: 0.55 }, {
+            y: 0, opacity: 1, duration: 0.72, ease: "power3.out", stagger: 0.065,
             scrollTrigger: { trigger: manifesto, start: "top 82%", toggleActions: "play reverse play reverse" },
           });
           gsap.fromTo(manifesto.querySelector(".eyebrow"), { x: -14 }, {
@@ -85,8 +85,8 @@ export function ScrollMotion() {
           opacity: 1, scaleY: 1, ease: "none", scrollTrigger: { trigger: ".site-footer", start: "top 90%", end: "top 35%", scrub: true },
         });
         gsap.utils.toArray<HTMLElement>(".work-card, .work-showcase-card").forEach((card) => {
-          gsap.fromTo(card, { clipPath: "inset(12% 8% 12% 8%)" }, {
-            clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: card, start: "top 88%", end: "top 44%", scrub: true },
+          gsap.fromTo(card, { y: 18, opacity: 0.72 }, {
+            y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: card, start: "top 88%", end: "top 44%", scrub: true },
           });
         });
       });

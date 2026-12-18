@@ -25,7 +25,7 @@ export function BrandMarkAssembly({ className = "" }: Props) {
         y="96"
         width="8"
         height="320"
-        fill="#00BFCB"
+        fill="#00CFE8"
       />
     </svg>
   );

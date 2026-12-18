@@ -13,8 +13,8 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
 
     const trigger = page.getByTestId("polarity-trigger");
     await expect(trigger).toBeVisible();
-    await expect(trigger).toHaveText("[X]");
-    await expect(trigger).toHaveAccessibleName("[X] — Open Polarity Reflex challenge");
+    await expect(trigger).toHaveText("[x]");
+    await expect(trigger).toHaveAccessibleName(/\[x\].*Polarity Reflex challenge.*High-Priority List access/i);
 
     await trigger.click();
     const dialog = page.getByRole("dialog", {
@@ -128,7 +128,6 @@ test.describe("Polarity Reflex header trigger and light-mode game", () => {
         "pramanix_polarity_reflex_attempt_v1"
       ),
     }));
-    expect(storageState.local).toContain("PX-PRIORITY-01".slice(0, 0));
     expect(storageState.local).toContain('"outcome":"won"');
     expect(storageState.session).toContain('"outcome":"won"');
 

@@ -145,14 +145,56 @@ export function readSavedAttempt(): SavedAttempt | null {
     const rawLocal = window.localStorage.getItem(STORAGE_KEY);
     const raw = rawSession || rawLocal;
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as SavedAttempt;
-    if (!parsed || typeof parsed.attemptId !== "string" || !parsed.outcome) {
+    const parsed: unknown = JSON.parse(raw);
+    if (!isSavedAttempt(parsed)) {
       return null;
     }
     return parsed;
   } catch {
     return null;
   }
+}
+
+function isSavedAttempt(value: unknown): value is SavedAttempt {
+  if (!value || typeof value !== "object") return false;
+  const attempt = value as Record<string, unknown>;
+  const validPace = attempt.pace === "standard" || attempt.pace === "blitz";
+  const validOutcome = attempt.outcome === "won" || attempt.outcome === "timeout";
+  const validTier =
+    attempt.tier === "LEGEND" ||
+    attempt.tier === "PRO" ||
+    attempt.tier === "GREAT" ||
+    attempt.tier === "ATTEMPTED";
+  const validDispatchStatus =
+    attempt.emailDispatchStatus === undefined ||
+    attempt.emailDispatchStatus === "sent" ||
+    attempt.emailDispatchStatus === "queued_local" ||
+    attempt.emailDispatchStatus === "failed" ||
+    attempt.emailDispatchStatus === "not_applicable";
+  return (
+    typeof attempt.attemptId === "string" &&
+    attempt.attemptId.length > 0 &&
+    typeof attempt.timestamp === "string" &&
+    Number.isFinite(Date.parse(attempt.timestamp)) &&
+    validPace &&
+    validOutcome &&
+    validTier &&
+    typeof attempt.score === "number" &&
+    Number.isFinite(attempt.score) &&
+    typeof attempt.hits === "number" &&
+    Number.isSafeInteger(attempt.hits) &&
+    typeof attempt.targetHits === "number" &&
+    Number.isSafeInteger(attempt.targetHits) &&
+    typeof attempt.errors === "number" &&
+    Number.isSafeInteger(attempt.errors) &&
+    typeof attempt.maxStreak === "number" &&
+    Number.isSafeInteger(attempt.maxStreak) &&
+    typeof attempt.remainingMs === "number" &&
+    Number.isFinite(attempt.remainingMs) &&
+    validDispatchStatus &&
+    (attempt.outcome !== "won" || attempt.tier !== "ATTEMPTED") &&
+    (attempt.outcome !== "timeout" || attempt.tier === "ATTEMPTED")
+  );
 }
 
 export function writeSavedAttempt(attempt: SavedAttempt): void {
