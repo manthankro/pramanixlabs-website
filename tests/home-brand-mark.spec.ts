@@ -22,7 +22,7 @@ test("boot intro hands off to the animated homepage mark and it replays after sc
     });
     observer.observe(document, { childList: true, subtree: true });
   });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "commit" });
 
   const stage = page.locator(".hero-mark-stage");
   await expect(page.locator(".boot-sequence")).toBeVisible();
@@ -32,7 +32,7 @@ test("boot intro hands off to the animated homepage mark and it replays after sc
   await expect(stage.locator(".wordmark-particle").first()).toHaveCSS("animation-name", "home-wordmark-particle");
   await expect(page.locator(".boot-sequence")).toHaveCount(0, { timeout: 1500 });
   const entryDuration = await page.evaluate(() => (window as Window & { __entryDuration?: number }).__entryDuration ?? Infinity);
-  expect(entryDuration).toBeLessThan(1300);
+  expect(entryDuration).toBeLessThan(1100);
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect(stage).not.toHaveClass(/is-animating/);
@@ -105,7 +105,8 @@ test("hero entry stays inside the viewport during and after expansion", async ({
       headline: getComputedStyle(document.querySelector<HTMLElement>(".hero-title")!).color,
     }));
     expect(after.scrollWidth).toBeLessThanOrEqual(after.width);
-    expect(after.canvas).toBe("rgb(8, 10, 12)");
+    // The page canvas stays obsidian on body; the hero is transparent so the animated grid can show through.
+    expect(after.canvas).toBe("rgba(0, 0, 0, 0)");
     expect(after.headline).toBe("rgb(255, 255, 255)");
   }
 });

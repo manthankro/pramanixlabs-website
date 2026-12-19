@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMarkAssembly } from "@/components/motion/BrandMarkAssembly";
 
 const storageKey = "pramanixlabs-home-intro-seen";
-const markDuration = 320;
+const markDuration = 380;
 
 type EntryPhase = "mark" | "expanding" | "skipping";
 
@@ -67,7 +67,7 @@ export function BootSequence() {
       phaseRef.current = "expanding";
       setPhase("expanding");
     }, markDuration);
-    fallbackRef.current = window.setTimeout(finish, 1250);
+    fallbackRef.current = window.setTimeout(finish, 1100);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;

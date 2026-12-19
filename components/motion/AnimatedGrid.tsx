@@ -32,7 +32,7 @@ const MOTION_LINES: MotionLine[] = GRID_POSITIONS.flatMap((position, index) => [
 export function AnimatedGrid() {
   return (
     <div className="animated-grid" aria-hidden="true">
-      <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
         <g className="animated-grid-base">
           {GRID_POSITIONS.map((position) => (
             <g key={position}>
@@ -50,7 +50,7 @@ export function AnimatedGrid() {
             return line.axis === "x" ? (
               <line
                 key={`x-${line.position}`}
-                className={`animated-grid-line is-${line.mode}`}
+                className={`animated-grid-line is-${line.axis} is-${line.mode}`}
                 x1={line.position}
                 x2={line.position}
                 y1="0"
@@ -60,7 +60,7 @@ export function AnimatedGrid() {
             ) : (
               <line
                 key={`y-${line.position}`}
-                className={`animated-grid-line is-${line.mode}`}
+                className={`animated-grid-line is-${line.axis} is-${line.mode}`}
                 x1="0"
                 x2="1000"
                 y1={line.position}
@@ -71,6 +71,24 @@ export function AnimatedGrid() {
           })}
         </g>
       </svg>
+      <div className="animated-grid-beams" aria-hidden="true">
+        {MOTION_LINES.map((line) => {
+          const style = {
+            left: line.axis === "x" ? `${(line.position / 1000) * 100}%` : "0%",
+            top: line.axis === "y" ? `${(line.position / 1000) * 100}%` : "0%",
+            animationDelay: `${line.delay}s`,
+            animationDuration: `${line.duration}s`,
+          } satisfies CSSProperties;
+          return (
+            <span
+              key={`beam-${line.axis}-${line.position}`}
+              className={`animated-grid-beam is-${line.axis} is-${line.mode}`}
+              style={style}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }
+import type { CSSProperties } from "react";

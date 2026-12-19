@@ -34,7 +34,7 @@ describe('PramanixLabs editorial content', () => {
     expect(privateProjects.map(project => project.name)).toEqual(['Restovra', 'KavachScan'])
     expect(privateProjects.every(project => !project.href)).toBe(true)
     expect(projects.find(project => project.name === 'Pramanix AI')?.href).toBe(
-      'https://github.com/manthankro/pramanix-ai-',
+      'https://github.com/manthankro/pramanix-ai',
     )
   })
 

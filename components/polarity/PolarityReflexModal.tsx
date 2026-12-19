@@ -489,6 +489,13 @@ export function PolarityReflexModal({
                 SPEC ID: PX-PR-01 · ONE ATTEMPT PER SESSION
               </p>
               <h1 id="polarity-modal-title">Polarity Reflex Challenge</h1>
+              <div className="polarity-prize-banner">
+                <span className="polarity-prize-code">PX-PRIORITY-01</span>
+                <div>
+                  <strong>Prize: High-Priority List access</strong>
+                  <p>Win a priority place in the studio review queue. This is a non-binding puzzle reward, not a paid SLA or a delivery guarantee.</p>
+                </div>
+              </div>
               <p className="polarity-lead">
                 Match your tap or key input to the live Rule (
                 <strong>CAPTURE</strong> vs. <strong>SUPPRESS</strong>) and
